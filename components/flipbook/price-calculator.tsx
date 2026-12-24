@@ -26,11 +26,11 @@ export function PriceCalculator({ slug }: { slug: string }) {
 
   const geFont = lang === "ge" && "font-georgian"
   const select =
-    "mt-1 w-full cursor-pointer rounded-lg border border-soft-grey bg-white px-1.5 py-1.5 text-base text-text-dark md:px-2 md:text-sm outline-none transition-colors focus:border-purple focus:ring-2 focus:ring-purple/20"
+    "mt-1 w-full cursor-pointer rounded-lg border border-soft-grey bg-white px-1.5 py-1.5 text-base text-text-dark max-md:h-11 md:px-2 md:text-sm outline-none transition-colors focus:border-purple focus:ring-2 focus:ring-purple/20"
 
   return (
     <div className={cn("mt-3 shrink-0", geFont)}>
-      <div className="grid grid-cols-[5fr_3fr] gap-2 text-[11px] text-text-mid">
+      <div className="grid grid-cols-[5fr_3fr] gap-2 text-xs text-text-mid md:text-[11px]">
         <label>
           {tr("calc.width")}
           <select className={select} value={width} onChange={(e) => changeWidth(Number(e.target.value))}>

@@ -55,8 +55,9 @@ export function Navbar() {
     <>
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-16 z-40 w-full"
-      style={{ height: 120, background: "linear-gradient(to bottom, rgba(187,0,255,0.15) 0%, rgba(187,0,255,0.05) 50%, transparent 100%)" }}
+      // on phones it stays short and scrolls away, so it never tints photos and text
+      className="pointer-events-none absolute left-0 top-16 z-40 h-14 w-full md:fixed md:h-[120px]"
+      style={{ background: "linear-gradient(to bottom, rgba(187,0,255,0.15) 0%, rgba(187,0,255,0.05) 50%, transparent 100%)" }}
     />
     <header className="sticky top-0 z-50 w-full border-b border-soft-grey bg-white/90 backdrop-blur-md shadow-[0_1px_12px_rgba(26,26,26,0.04)]">
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
@@ -163,13 +164,13 @@ export function Navbar() {
           })}
         </ul>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1 md:gap-3">
           {/* Language toggle */}
-          <div className="flex items-center overflow-hidden rounded-full border border-purple text-xs font-medium">
+          <div className="flex items-center rounded-full border border-purple text-xs font-medium">
             <button
               onClick={() => setLang("ge")}
               className={cn(
-                "px-2.5 py-1 transition-colors",
+                "relative rounded-l-full px-2.5 py-1 transition-colors after:absolute after:inset-x-0 after:-inset-y-2.5 max-md:min-w-11",
                 lang === "ge" ? "bg-purple text-white" : "text-purple hover:bg-purple-light",
               )}
               aria-pressed={lang === "ge"}
@@ -179,7 +180,7 @@ export function Navbar() {
             <button
               onClick={() => setLang("en")}
               className={cn(
-                "px-2.5 py-1 transition-colors",
+                "relative rounded-r-full px-2.5 py-1 transition-colors after:absolute after:inset-x-0 after:-inset-y-2.5 max-md:min-w-11",
                 lang === "en" ? "bg-purple text-white" : "text-purple hover:bg-purple-light",
               )}
               aria-pressed={lang === "en"}
@@ -190,7 +191,7 @@ export function Navbar() {
 
           {/* Mobile menu button */}
           <button
-            className="md:hidden text-text-dark"
+            className="-mr-3 flex h-11 w-11 items-center justify-center text-text-dark md:hidden"
             onClick={() => setOpen((o) => !o)}
             aria-label="Toggle menu"
           >
@@ -221,7 +222,7 @@ export function Navbar() {
                           href={p.href}
                           onClick={() => setOpen(false)}
                           className={cn(
-                            "block rounded-lg px-3 py-2.5 text-sm text-text-mid hover:bg-purple-light hover:text-purple",
+                            "block rounded-lg px-3 py-3 text-sm text-text-mid hover:bg-purple-light hover:text-purple",
                             geFont,
                             pathname === p.href && "text-purple",
                           )}
@@ -241,7 +242,7 @@ export function Navbar() {
                   href={l.href}
                   onClick={() => setOpen(false)}
                   className={cn(
-                    "block rounded-lg px-3 py-2.5 text-sm text-text-mid hover:bg-off-white hover:text-text-dark",
+                    "block rounded-lg px-3 py-3 text-sm text-text-mid hover:bg-off-white hover:text-text-dark",
                     geFont,
                     pathname === l.href && "text-purple",
                   )}

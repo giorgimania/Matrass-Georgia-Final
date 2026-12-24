@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion"
 import { ChevronLeft, ChevronRight } from "lucide-react"
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { useLang } from "@/lib/i18n"
 import { usePageSound } from "@/lib/use-page-sound"
 import { LeftPage, RightPage, spreads } from "./pages"
@@ -53,17 +53,25 @@ export function Flipbook({ initialSpread = 0 }: { initialSpread?: number }) {
   }, [goNext, goPrev])
 
   // swipe (mobile)
-  const [touchX, setTouchX] = useState<number | null>(null)
-  const onTouchStart = (e: React.TouchEvent) => setTouchX(e.touches[0].clientX)
+  const [touch, setTouch] = useState<{ x: number; y: number } | null>(null)
+  const onTouchStart = (e: React.TouchEvent) => setTouch({ x: e.touches[0].clientX, y: e.touches[0].clientY })
   const onTouchEnd = (e: React.TouchEvent) => {
-    if (touchX === null) return
-    const dx = e.changedTouches[0].clientX - touchX
-    if (dx < -50) goNext()
-    else if (dx > 50) goPrev()
-    setTouchX(null)
+    if (!touch) return
+    const dx = e.changedTouches[0].clientX - touch.x
+    const dy = e.changedTouches[0].clientY - touch.y
+    setTouch(null)
+    // a mostly vertical move is scrolling, not a page turn
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy)) return
+    if (dx < 0) goNext()
+    else goPrev()
   }
 
   const cur = spreads[index]
+
+  // phones have no turning overlay, so they show the target page right away
+  const mobileIndex = flip ? flip.from + (flip.dir === "next" ? 1 : -1) : index
+  const mobileCur = spreads[mobileIndex]
+  const mobileRef = useRef<HTMLDivElement>(null)
 
   return (
     <div className="flex min-h-0 flex-1 flex-col items-center">
@@ -164,32 +172,37 @@ export function Flipbook({ initialSpread = 0 }: { initialSpread?: number }) {
 
       {/* ===== MOBILE: single page ===== */}
       <div
-        className="relative flex min-h-0 w-full max-w-sm flex-1 flex-col md:hidden book-perspective"
+        ref={mobileRef}
+        className="relative w-full max-w-sm scroll-mt-32 md:hidden book-perspective"
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
       >
-        <div className="absolute -bottom-4 left-1/2 h-8 w-[80%] -translate-x-1/2 rounded-[50%] bg-text-dark/15 blur-2xl" />
-        <AnimatePresence mode="wait">
+        {/* a new page starts at its top; does nothing while hidden on desktop */}
+        <AnimatePresence mode="wait" initial={false} onExitComplete={() => mobileRef.current?.scrollIntoView()}>
           <motion.div
-            key={index}
+            key={mobileIndex}
             initial={{ rotateY: 25, opacity: 0 }}
             animate={{ rotateY: 0, opacity: 1 }}
             exit={{ rotateY: -25, opacity: 0 }}
-            transition={{ duration: 0.5, ease: "easeInOut" }}
-            className="relative min-h-0 w-full flex-1 overflow-hidden rounded-md bg-white shadow-[0_20px_50px_rgba(26,26,26,0.16)]"
-          >
-            {/* On mobile show the "content" page: cover-right, product-left (info), or back */}
-            {cur.type === "product" ? (
-              <LeftPage spread={cur} lang={lang} tr={tr} />
-            ) : cur.type === "cover" ? (
-              <RightPage spread={cur} lang={lang} tr={tr} />
-            ) : (
-              <LeftPage spread={cur} lang={lang} tr={tr} />
+            transition={{ duration: 0.25, ease: "easeInOut" }}
+            className={cn(
+              "relative w-full overflow-hidden rounded-md bg-white shadow-[0_20px_50px_rgba(26,26,26,0.16)]",
+              mobileCur.type !== "product" && "flex h-[calc(100dvh-210px)] min-h-[400px] flex-col",
             )}
+          >
+            {mobileCur.type === "product" && (
+              <img
+                src={mobileCur.product.image || "/placeholder.svg"}
+                alt={lang === "ge" ? mobileCur.product.nameGe : mobileCur.product.nameEn}
+                className="aspect-[4/3] w-full bg-soft-grey object-contain"
+              />
+            )}
+            <LeftPage spread={mobileCur} lang={lang} tr={tr} />
+            {mobileCur.type === "cover" && <RightPage spread={mobileCur} lang={lang} tr={tr} />}
           </motion.div>
         </AnimatePresence>
 
-        <div className="mt-4 flex items-center justify-center gap-6">
+        <div className="sticky bottom-0 z-10 -mx-4 mt-4 flex items-center justify-center gap-6 border-t border-soft-grey bg-off-white/95 py-1.5 backdrop-blur">
           <button
             onClick={goPrev}
             disabled={index <= 0}
@@ -198,6 +211,9 @@ export function Flipbook({ initialSpread = 0 }: { initialSpread?: number }) {
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
+          <span className="min-w-12 text-center font-serif text-sm tracking-wide text-text-mid">
+            {mobileIndex + 1} / {total}
+          </span>
           <button
             onClick={goNext}
             disabled={index >= total - 1}
@@ -210,7 +226,7 @@ export function Flipbook({ initialSpread = 0 }: { initialSpread?: number }) {
       </div>
 
       {/* Page counter */}
-      <p className="mt-2 font-serif md:mt-6 text-sm tracking-wide text-text-mid/70">
+      <p className="mt-6 hidden font-serif text-sm tracking-wide text-text-mid/70 md:block">
         {index + 1} / {total}
       </p>
     </div>
@@ -232,7 +248,7 @@ function NavButton({
       disabled={disabled}
       aria-label={side === "left" ? "Previous page" : "Next page"}
       className={cn(
-        "absolute top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-purple bg-white/90 text-purple opacity-0 shadow-lg backdrop-blur transition-all duration-300 hover:bg-purple hover:text-white group-hover:opacity-100 disabled:pointer-events-none disabled:opacity-0",
+        "absolute top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-purple bg-white/90 text-purple shadow-lg [@media(hover:hover)]:opacity-0 backdrop-blur transition-all duration-300 hover:bg-purple hover:text-white group-hover:opacity-100 disabled:pointer-events-none disabled:opacity-0",
         side === "left" ? "-left-6" : "-right-6",
       )}
     >

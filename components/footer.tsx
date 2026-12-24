@@ -28,12 +28,12 @@ export function Footer() {
         </div>
 
         <nav>
-          <ul className="flex flex-wrap items-center justify-center gap-6">
+          <ul className="flex flex-wrap items-center justify-center gap-x-6">
             {links.map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}
-                  className={cn("text-sm text-white/60 transition-colors hover:text-white", geFont)}
+                  className={cn("inline-block py-3 text-sm text-white/60 transition-colors hover:text-white", geFont)}
                 >
                   {tr(l.key)}
                 </Link>

@@ -36,7 +36,7 @@ export function PageShell({
 /* ---------- COVER SPREAD ---------- */
 export function CoverLeft() {
   return (
-    <PageShell side="left" className="items-center justify-center bg-purple px-8 text-center text-white">
+    <PageShell side="left" className="items-center justify-center bg-purple px-8 text-center text-white max-md:rounded-none">
       <Logo className="h-24 w-24" />
       <p className="mt-5 font-serif text-2xl font-semibold">Matrass Georgia</p>
       <p className="mt-1 font-serif text-sm text-salmon">Premium Quality</p>
@@ -46,7 +46,7 @@ export function CoverLeft() {
 
 export function CoverRight({ lang, tr }: { lang: Lang; tr: Tr }) {
   return (
-    <PageShell side="right" className="justify-center bg-[#fdfcfa] px-10">
+    <PageShell side="right" className="justify-center bg-[#fdfcfa] px-10 max-md:py-8">
       <h2 className={cn("text-3xl font-bold leading-tight text-text-dark sm:text-4xl", lang === "ge" ? "font-georgian" : "font-serif")}>
         {tr("catalog.collection")}
       </h2>
@@ -72,20 +72,20 @@ export function ProductLeft({
   tr: Tr
 }) {
   return (
-    <PageShell side="left" className="bg-[#fdfcfa] px-6 py-5 md:px-8 md:py-6">
-      <div className="flex items-start justify-between">
+    <PageShell side="left" className="bg-[#fdfcfa] px-6 py-4 md:px-8 md:py-6">
+      <div className="hidden items-start justify-between md:flex">
         <Logo className="h-5 w-5 text-purple" />
         <span className="font-serif text-xs text-text-mid/60">{pageNum}</span>
       </div>
 
-      <h3 className={cn("mt-2 text-2xl font-bold leading-tight text-text-dark", lang === "ge" ? "font-georgian" : "font-serif")}>
+      <h3 className={cn("text-2xl font-bold leading-tight text-text-dark md:mt-2", lang === "ge" ? "font-georgian" : "font-serif")}>
         {product.nameGe}
       </h3>
       <p className="font-serif text-base italic text-text-mid">{product.nameEn}</p>
-      <div className="my-3 h-0.5 w-12 shrink-0 rounded-full bg-purple" />
+      <div className="my-2 h-0.5 w-12 md:my-3 shrink-0 rounded-full bg-purple" />
 
-      {/* Long descriptions scroll here so the price and buttons always stay visible */}
-      <p className={cn("min-h-12 flex-1 overflow-y-auto pr-1 text-[13px] leading-[1.8] text-text-mid [scrollbar-width:thin]", lang === "ge" && "font-georgian")}>
+      {/* Long descriptions scroll here so the price and buttons always stay visible; on phones they come last, in full */}
+      <p className={cn("text-[15px] leading-[1.8] text-text-mid [scrollbar-width:thin] max-md:order-last max-md:mt-5 md:min-h-12 md:flex-1 md:overflow-y-auto md:pr-1 md:text-[13px]", lang === "ge" && "font-georgian")}>
         {lang === "ge" ? product.descGe : product.descEn}
       </p>
 
@@ -93,8 +93,8 @@ export function ProductLeft({
 
       {/* Size / price table, for products without a width x length price sheet */}
       {product.sizes.length > 0 && (
-        <div className="mt-3 max-h-32 shrink-0 overflow-y-auto [scrollbar-width:thin]">
-          <table className="w-full text-[12px]">
+        <div className="mt-3 shrink-0 [scrollbar-width:thin] md:max-h-32 md:overflow-y-auto">
+          <table className="w-full text-sm md:text-[12px]">
             <thead>
               <tr className="text-left text-text-mid/70">
                 <th className="pb-1 font-medium">{tr("catalog.size")}</th>
@@ -104,8 +104,8 @@ export function ProductLeft({
             <tbody>
               {product.sizes.map((row, i) => (
                 <tr key={row.size} className={i % 2 === 1 ? "bg-off-white" : ""}>
-                  <td className="py-0.5 pl-1 text-text-dark">{row.size}</td>
-                  <td className="py-0.5 pr-1 text-right font-semibold text-purple">{row.price}</td>
+                  <td className="py-1.5 pl-1 md:py-0.5 text-text-dark">{row.size}</td>
+                  <td className="py-1.5 pr-1 md:py-0.5 text-right font-semibold text-purple">{row.price}</td>
                 </tr>
               ))}
             </tbody>
@@ -126,16 +126,16 @@ export function ProductLeft({
         <span className="inline-block rounded-full bg-purple-light px-3 py-1 text-[11px] font-medium text-purple">
           {lang === "ge" ? product.categoryGe : product.category}
         </span>
-        <div className="mt-2 flex items-center gap-4 text-xs font-semibold">
+        <div className="mt-3 flex items-center gap-3 text-sm font-semibold md:mt-2 md:gap-4 md:text-xs">
           <a
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#128C4B] hover:underline"
+            className="text-[#128C4B] hover:underline max-md:flex max-md:h-12 max-md:flex-1 max-md:items-center max-md:justify-center max-md:rounded-full max-md:border max-md:border-current"
           >
             WhatsApp
           </a>
-          <a href={PHONE_TEL} className="inline-flex items-center gap-1 text-purple hover:underline">
+          <a href={PHONE_TEL} className="inline-flex items-center gap-1 text-purple hover:underline max-md:h-12 max-md:flex-1 max-md:justify-center max-md:rounded-full max-md:bg-purple max-md:text-white">
             <Phone className="h-3 w-3" />
             {tr("catalog.call")}
           </a>
@@ -164,7 +164,7 @@ export function ProductRight({
           <img
             src={product.image || "/placeholder.svg"}
             alt={lang === "ge" ? product.nameGe : product.nameEn}
-            className="h-full w-full object-cover"
+            className="h-full w-full object-cover max-lg:object-contain"
           />
           <span
             className={cn(
@@ -193,7 +193,7 @@ export function BackCover() {
         href={WHATSAPP_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-7 rounded-full border border-white px-7 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-purple"
+        className="mt-7 rounded-full border border-white px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-white md:py-2.5 hover:text-purple"
       >
         WhatsApp
       </a>

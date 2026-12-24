@@ -3,6 +3,7 @@
 import Link from "next/link"
 import dynamic from "next/dynamic"
 import { motion } from "framer-motion"
+import { Component, type ReactNode } from "react"
 import { ArrowRight, MessageCircle } from "lucide-react"
 import { useLang } from "@/lib/i18n"
 import { WHATSAPP_URL } from "@/lib/products"
@@ -12,17 +13,29 @@ const Mattress3D = dynamic(() => import("./mattress-3d").then((m) => m.Mattress3
   ssr: false,
 })
 
+// The 3 MB model can fail to download on a weak connection; without this the whole page crashes.
+class HideOnError extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+  render() {
+    return this.state.failed ? null : this.props.children
+  }
+}
+
 export function Hero() {
   const { lang, tr } = useLang()
   const geFont = lang === "ge" ? "font-georgian" : "font-serif"
 
   return (
     <section className="relative overflow-hidden bg-off-white">
-      <div className="mx-auto grid max-w-6xl items-center gap-8 px-6 py-16 lg:grid-cols-2 lg:gap-4 lg:py-20">
+      <div className="mx-auto grid max-w-6xl items-center gap-8 px-6 py-16 max-md:gap-0 max-md:py-10 lg:grid-cols-2 lg:gap-4 lg:py-20">
         {/* Left text */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
+          // no fade: starting invisible left phones with a blank page until the scripts had loaded
+          initial={{ y: 24 }}
+          animate={{ y: 0 }}
           transition={{ duration: 0.7, ease: "easeOut" }}
           className="z-10 max-w-xl"
         >
@@ -57,11 +70,13 @@ export function Hero() {
         </motion.div>
 
         {/* Right 3D mattress */}
-        <div className="relative h-[340px] w-full sm:h-[440px] lg:h-[560px]">
-          {/* soft lavender glow behind */}
-          <div className="pointer-events-none absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-light opacity-60 blur-3xl" />
-          <Mattress3D />
-        </div>
+        <HideOnError>
+          <div className="relative h-[340px] w-full sm:h-[440px] lg:h-[560px]">
+            {/* soft lavender glow behind */}
+            <div className="pointer-events-none absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple-light opacity-60 blur-3xl" />
+            <Mattress3D />
+          </div>
+        </HideOnError>
       </div>
     </section>
   )

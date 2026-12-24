@@ -32,7 +32,7 @@ export default function ContactPage() {
       <main className="bg-white">
         <section className="mx-auto max-w-2xl px-6 py-24 text-center sm:py-28">
           <Reveal>
-            <h1 className={cn("text-4xl font-bold text-text-dark sm:text-5xl", geSerif)}>
+            <h1 className={cn("text-3xl font-bold text-text-dark sm:text-5xl", geSerif)}>
               {tr("contact.title")}
             </h1>
           </Reveal>
@@ -80,7 +80,7 @@ export default function ContactPage() {
                     type="text"
                     name="name"
                     required
-                    className="rounded-lg border border-soft-grey bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-purple"
+                    className="rounded-lg border border-soft-grey bg-white px-4 py-3 text-base outline-none md:text-sm transition-colors focus:border-purple"
                   />
                 </label>
                 <label className="flex flex-col gap-1.5 text-left">
@@ -89,7 +89,7 @@ export default function ContactPage() {
                     type="tel"
                     name="phone"
                     required
-                    className="rounded-lg border border-soft-grey bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-purple"
+                    className="rounded-lg border border-soft-grey bg-white px-4 py-3 text-base outline-none md:text-sm transition-colors focus:border-purple"
                   />
                 </label>
                 <label className="flex flex-col gap-1.5 text-left">
@@ -97,7 +97,7 @@ export default function ContactPage() {
                   <textarea
                     name="message"
                     rows={4}
-                    className="resize-none rounded-lg border border-soft-grey bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-purple"
+                    className="resize-none rounded-lg border border-soft-grey bg-white px-4 py-3 text-base outline-none md:text-sm transition-colors focus:border-purple"
                   />
                 </label>
                 <button

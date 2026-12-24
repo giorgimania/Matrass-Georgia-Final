@@ -28,9 +28,10 @@ export function FeaturedProducts() {
           </p>
         </Reveal>
 
-        <div className="mt-12 flex snap-x gap-6 overflow-x-auto pb-4 hide-scrollbar">
-          {featured.map((p, i) => (
-            <Reveal key={p.slug} delay={i * 0.1} className="shrink-0 snap-start">
+        {/* one Reveal for the row: cards past the screen edge would stay invisible, hiding that the row scrolls */}
+        <Reveal className="-mx-6 mt-12 flex snap-x scroll-px-6 gap-6 overflow-x-auto px-6 pb-4 hide-scrollbar lg:mx-0 lg:px-0">
+          {featured.map((p) => (
+            <div key={p.slug} className="shrink-0 snap-start">
               <div className="group flex w-72 flex-col overflow-hidden rounded-2xl border border-soft-grey bg-white shadow-[0_6px_24px_rgba(26,26,26,0.05)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(187,0,255,0.14)]">
                 <div className="relative flex h-48 items-center justify-center overflow-hidden bg-off-white">
                   {p.onSale && (
@@ -56,16 +57,16 @@ export function FeaturedProducts() {
                   </p>
                   <Link
                     href={`/products?p=${p.slug}`}
-                    className="group/link mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold text-purple"
+                    className="group/link -mb-3 mt-auto inline-flex items-center gap-1.5 pb-3 pt-4 text-sm font-semibold text-purple"
                   >
                     {tr("featured.open")}
                     <ArrowRight className="h-4 w-4 transition-transform group-hover/link:translate-x-1" />
                   </Link>
                 </div>
               </div>
-            </Reveal>
+            </div>
           ))}
-        </div>
+        </Reveal>
       </div>
     </section>
   )
