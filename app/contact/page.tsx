@@ -15,8 +15,14 @@ export default function ContactPage() {
   const geSerif = lang === "ge" ? "font-georgian" : "font-serif"
   const geSans = lang === "ge" ? "font-georgian" : "font-sans"
 
-  const onSubmit = (e: React.FormEvent) => {
+  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    const data = new FormData(e.currentTarget)
+    const text = ["name", "phone", "message"]
+      .filter((k) => data.get(k))
+      .map((k) => `${tr(`contact.${k}`)}: ${data.get(k)}`)
+      .join("\n")
+    window.open(`${WHATSAPP_URL}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer")
     setSent(true)
   }
 
@@ -72,6 +78,7 @@ export default function ContactPage() {
                   <span className={cn("text-sm font-medium text-text-dark", geSans)}>{tr("contact.name")}</span>
                   <input
                     type="text"
+                    name="name"
                     required
                     className="rounded-lg border border-soft-grey bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-purple"
                   />
@@ -80,6 +87,7 @@ export default function ContactPage() {
                   <span className={cn("text-sm font-medium text-text-dark", geSans)}>{tr("contact.phone")}</span>
                   <input
                     type="tel"
+                    name="phone"
                     required
                     className="rounded-lg border border-soft-grey bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-purple"
                   />
@@ -87,6 +95,7 @@ export default function ContactPage() {
                 <label className="flex flex-col gap-1.5 text-left">
                   <span className={cn("text-sm font-medium text-text-dark", geSans)}>{tr("contact.message")}</span>
                   <textarea
+                    name="message"
                     rows={4}
                     className="resize-none rounded-lg border border-soft-grey bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-purple"
                   />
@@ -98,7 +107,7 @@ export default function ContactPage() {
                   {tr("contact.send")}
                 </button>
                 {sent && (
-                  <p className={cn("text-center text-sm font-medium text-purple", geSans)}>
+                  <p role="status" className={cn("text-center text-sm font-medium text-purple", geSans)}>
                     {tr("contact.sent")}
                   </p>
                 )}

@@ -97,7 +97,10 @@ export const t: Dict = {
   "contact.phone": { ge: "ტელეფონი", en: "Phone" },
   "contact.message": { ge: "შეტყობინება", en: "Message" },
   "contact.send": { ge: "გაგზავნა", en: "Send" },
-  "contact.sent": { ge: "მადლობა! მალე დაგიკავშირდებით.", en: "Thank you! We'll be in touch soon." },
+  "contact.sent": {
+    ge: "შეტყობინება მზადაა — დააჭირეთ გაგზავნას WhatsApp-ში. თუ არ გაიხსნა, დაგვირეკეთ.",
+    en: "Your message is ready — press send in WhatsApp. If it didn't open, please call us.",
+  },
 
   "footer.premium": { ge: "პრემიუმ ხარისხი", en: "Premium Quality" },
   "footer.rights": { ge: "ყველა უფლება დაცულია", en: "All rights reserved" },
