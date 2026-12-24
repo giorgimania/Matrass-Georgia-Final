@@ -175,7 +175,7 @@ export function Flipbook({ initialSpread = 0 }: { initialSpread?: number }) {
             animate={{ rotateY: 0, opacity: 1 }}
             exit={{ rotateY: -25, opacity: 0 }}
             transition={{ duration: 0.5, ease: "easeInOut" }}
-            className="relative aspect-[3/4] w-full overflow-hidden rounded-md bg-white shadow-[0_20px_50px_rgba(26,26,26,0.16)]"
+            className="relative grid min-h-[480px] w-full overflow-hidden rounded-md bg-white shadow-[0_20px_50px_rgba(26,26,26,0.16)]"
           >
             {/* On mobile show the "content" page: cover-right, product-left (info), or back */}
             {cur.type === "product" ? (
