@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { useLang } from "@/lib/i18n"
 import { usePageSound } from "@/lib/use-page-sound"
-import { LeftPage, RightPage, spreads } from "./pages"
+import { LeftPage, PhotoSoon, RightPage, spreads } from "./pages"
 import { cn } from "@/lib/utils"
 
 export function Flipbook({ initialSpread = 0 }: { initialSpread?: number }) {
@@ -45,12 +45,21 @@ export function Flipbook({ initialSpread = 0 }: { initialSpread?: number }) {
     const onKey = (e: KeyboardEvent) => {
       // arrow keys inside a size dropdown change the size, not the page
       if (e.target instanceof HTMLSelectElement) return
+      // Alt+Left is the browser's Back
+      if (e.altKey || e.ctrlKey || e.metaKey) return
       if (e.key === "ArrowRight") goNext()
       if (e.key === "ArrowLeft") goPrev()
     }
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
   }, [goNext, goPrev])
+
+  // "Mattresses" in the menu, clicked while the catalog is already open
+  useEffect(() => {
+    const toCover = () => setIndex(0)
+    window.addEventListener("catalog-cover", toCover)
+    return () => window.removeEventListener("catalog-cover", toCover)
+  }, [])
 
   // swipe (mobile)
   const [touch, setTouch] = useState<{ x: number; y: number } | null>(null)
@@ -73,11 +82,35 @@ export function Flipbook({ initialSpread = 0 }: { initialSpread?: number }) {
   const mobileCur = spreads[mobileIndex]
   const mobileRef = useRef<HTMLDivElement>(null)
 
+  const picker = (
+    <select
+      value={mobileIndex}
+      onChange={(e) => !flip && setIndex(Number(e.target.value))}
+      aria-label={tr("catalog.choose")}
+      className={cn(
+        "h-11 min-w-0 cursor-pointer rounded-full border border-soft-grey bg-white px-4 text-base text-text-dark outline-none transition-colors focus:border-purple focus:ring-2 focus:ring-purple/20 max-md:flex-1 md:h-9 md:text-sm",
+        lang === "ge" && "font-georgian",
+      )}
+    >
+      {spreads.map((s, i) => (
+        <option key={i} value={i}>
+          {s.type === "cover"
+            ? tr("catalog.collection")
+            : s.type === "back"
+              ? tr("nav.contact")
+              : lang === "ge"
+                ? s.product.nameGe
+                : s.product.nameEn}
+        </option>
+      ))}
+    </select>
+  )
+
   return (
     <div className="flex min-h-0 flex-1 flex-col items-center">
       {/* ===== DESKTOP: two-page book ===== */}
       <div
-        className="group relative hidden max-h-[580px] min-h-0 w-full max-w-[900px] flex-1 md:block book-perspective"
+        className="relative hidden max-h-[620px] min-h-0 w-full max-w-[1040px] flex-1 md:block book-perspective"
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
       >
@@ -160,11 +193,13 @@ export function Flipbook({ initialSpread = 0 }: { initialSpread?: number }) {
         {/* Nav arrows */}
         <NavButton
           side="left"
+          label={tr("catalog.prev")}
           disabled={index <= 0}
           onClick={goPrev}
         />
         <NavButton
           side="right"
+          label={tr("catalog.next")}
           disabled={index >= total - 1}
           onClick={goNext}
         />
@@ -192,43 +227,53 @@ export function Flipbook({ initialSpread = 0 }: { initialSpread?: number }) {
           >
             {mobileCur.type === "product" && (
               <img
-                src={mobileCur.product.image || "/placeholder.svg"}
+                src={mobileCur.product.image}
                 alt={lang === "ge" ? mobileCur.product.nameGe : mobileCur.product.nameEn}
-                className="aspect-[4/3] w-full bg-soft-grey object-contain"
+                className="aspect-[4/3] w-full bg-off-white object-contain"
               />
             )}
+            {mobileCur.type === "product" && mobileCur.product.genericPhoto && <PhotoSoon tr={tr} />}
             <LeftPage spread={mobileCur} lang={lang} tr={tr} />
+            {mobileCur.type === "product" && mobileCur.product.closeUp && (
+              <img
+                src={mobileCur.product.closeUp}
+                alt={`${lang === "ge" ? mobileCur.product.nameGe : mobileCur.product.nameEn}, ${tr("catalog.closeUp")}`}
+                loading="lazy"
+                className="aspect-[4/3] w-full bg-off-white object-contain"
+              />
+            )}
             {mobileCur.type === "cover" && <RightPage spread={mobileCur} lang={lang} tr={tr} />}
           </motion.div>
         </AnimatePresence>
 
-        <div className="sticky bottom-0 z-10 -mx-4 mt-4 flex items-center justify-center gap-6 border-t border-soft-grey bg-off-white/95 py-1.5 backdrop-blur">
+        <div className="sticky bottom-0 z-10 -mx-4 mt-4 flex items-center justify-center gap-3 border-t border-soft-grey bg-off-white/95 px-4 py-1.5 backdrop-blur">
           <button
             onClick={goPrev}
             disabled={index <= 0}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-purple text-purple disabled:opacity-30"
-            aria-label="Previous page"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-purple text-purple disabled:opacity-30"
+            aria-label={tr("catalog.prev")}
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
-          <span className="min-w-12 text-center font-serif text-sm tracking-wide text-text-mid">
-            {mobileIndex + 1} / {total}
-          </span>
+          {picker}
           <button
             onClick={goNext}
             disabled={index >= total - 1}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-purple text-purple disabled:opacity-30"
-            aria-label="Next page"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-purple text-purple disabled:opacity-30"
+            aria-label={tr("catalog.next")}
           >
             <ChevronRight className="h-5 w-5" />
           </button>
         </div>
       </div>
 
-      {/* Page counter */}
-      <p className="mt-6 hidden font-serif text-sm tracking-wide text-text-mid/70 md:block">
-        {index + 1} / {total}
-      </p>
+      {/* Product picker and page counter */}
+      <div className="mt-4 hidden shrink-0 items-center gap-3 md:flex">
+        {picker}
+        <span className="font-serif text-sm tracking-wide text-text-mid">
+          {mobileIndex + 1} / {total}
+        </span>
+      </div>
     </div>
   )
 }
@@ -236,9 +281,11 @@ export function Flipbook({ initialSpread = 0 }: { initialSpread?: number }) {
 function NavButton({
   side,
   disabled,
+  label,
   onClick,
 }: {
   side: "left" | "right"
+  label: string
   disabled: boolean
   onClick: () => void
 }) {
@@ -246,9 +293,9 @@ function NavButton({
     <button
       onClick={onClick}
       disabled={disabled}
-      aria-label={side === "left" ? "Previous page" : "Next page"}
+      aria-label={label}
       className={cn(
-        "absolute top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-purple bg-white/90 text-purple shadow-lg [@media(hover:hover)]:opacity-0 backdrop-blur transition-all duration-300 hover:bg-purple hover:text-white group-hover:opacity-100 disabled:pointer-events-none disabled:opacity-0",
+        "absolute top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-purple bg-white/90 text-purple shadow-lg outline-none backdrop-blur transition-all duration-300 hover:bg-purple hover:text-white focus-visible:ring-4 focus-visible:ring-purple/30 disabled:pointer-events-none disabled:opacity-0",
         side === "left" ? "-left-6" : "-right-6",
       )}
     >

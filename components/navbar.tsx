@@ -38,9 +38,21 @@ export function Navbar() {
         setProductsOpen(false)
       }
     }
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") setProductsOpen(false)
+    }
     document.addEventListener("mousedown", onClick)
-    return () => document.removeEventListener("mousedown", onClick)
+    document.addEventListener("keydown", onKey)
+    return () => {
+      document.removeEventListener("mousedown", onClick)
+      document.removeEventListener("keydown", onKey)
+    }
   }, [])
+
+  // the link does nothing when the catalog is already open, so ask the book to go back to its cover
+  const toCover = (href: string) => {
+    if (href === "/products" && pathname === href) window.dispatchEvent(new Event("catalog-cover"))
+  }
 
   const openDropdown = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current)
@@ -70,7 +82,7 @@ export function Navbar() {
         </Link>
 
         {/* Center links */}
-        <ul className="hidden items-center gap-9 md:flex">
+        <ul className="hidden items-center gap-3 md:flex lg:gap-9">
           {links.map((l) => {
             const active = pathname === l.href
 
@@ -124,7 +136,10 @@ export function Navbar() {
                             <Link
                               role="menuitem"
                               href={p.href}
-                              onClick={() => setProductsOpen(false)}
+                              onClick={() => {
+                                setProductsOpen(false)
+                                toCover(p.href)
+                              }}
                               className={cn(
                                 "block rounded-lg px-3.5 py-2.5 text-sm text-text-mid transition-colors hover:bg-purple-light hover:text-purple",
                                 geFont,
@@ -193,7 +208,8 @@ export function Navbar() {
           <button
             className="-mr-3 flex h-11 w-11 items-center justify-center text-text-dark md:hidden"
             onClick={() => setOpen((o) => !o)}
-            aria-label="Toggle menu"
+            aria-label={tr("nav.menu")}
+            aria-expanded={open}
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -209,7 +225,7 @@ export function Navbar() {
                 <li key={l.href}>
                   <span
                     className={cn(
-                      "block px-3 pb-1 pt-2.5 text-xs font-medium uppercase tracking-wide text-text-mid/50",
+                      "block px-3 pb-1 pt-2.5 text-xs font-medium uppercase tracking-wide text-text-mid",
                       geFont,
                     )}
                   >
@@ -220,7 +236,10 @@ export function Navbar() {
                       <li key={p.href}>
                         <Link
                           href={p.href}
-                          onClick={() => setOpen(false)}
+                          onClick={() => {
+                            setOpen(false)
+                            toCover(p.href)
+                          }}
                           className={cn(
                             "block rounded-lg px-3 py-3 text-sm text-text-mid hover:bg-purple-light hover:text-purple",
                             geFont,

@@ -9,6 +9,8 @@ export interface Product {
   category: Category
   categoryGe: string
   image: string
+  closeUp?: string
+  genericPhoto?: boolean
   priceRange: string
   descEn: string
   descGe: string
@@ -33,7 +35,7 @@ const cat = (c: Category): string => {
 const s = (arr: [number, number][]) => arr.map(([size, price]) => ({ size, price }))
 
 // Products listed in lib/prices.ts take their prices from there; only the others carry their own.
-const rawProducts: (Omit<Product, "image" | "priceRange" | "sizes"> &
+const rawProducts: (Omit<Product, "image" | "closeUp" | "genericPhoto" | "priceRange" | "sizes"> &
   Partial<Pick<Product, "priceRange" | "sizes">>)[] = [
   {
     slug: "bio-eco",
@@ -201,20 +203,30 @@ const rawProducts: (Omit<Product, "image" | "priceRange" | "sizes"> &
   },
 ]
 
+// Every picture is a 4:3 WebP on the brand off-white (#F8F6F2).
 const imageMap: Record<string, string> = {
-  "bio-eco": "/products/bio-mattress.png",
-  "bio-memory-orthopedic": "/products/memory-foam.png",
-  "eco-tobra": "/products/classic-mattress.png",
-  elegance: "/products/premium-mattress.png",
-  comfort: "/products/soft-mattress.png",
-  "memory-therapy-anatomic": "/products/memory-foam.png",
-  planeta: "/products/classic-mattress.png",
-  prestige: "/products/premium-mattress.png",
-  smarti: "/products/classic-mattress.png",
-  softmore: "/products/soft-mattress.png",
-  "ultra-bag": "/products/rolled-mattress.png",
-  focus: "/products/classic-mattress.png",
-  bravo: "/products/soft-mattress.png",
+  "bio-memory-orthopedic": "/products/bio-memory-orthopedic.webp",
+  "eco-tobra": "/products/eco-tobra.webp",
+  elegance: "/products/elegance.webp",
+  "memory-therapy-anatomic": "/products/memory-therapy-anatomic.webp",
+  planeta: "/products/planeta.webp",
+  prestige: "/products/prestige.webp",
+  "ultra-bag": "/products/ultra-bag.webp",
+  focus: "/products/focus.webp",
+  // no real photo yet: see genericPhotos
+  "bio-eco": "/products/bio-mattress.webp",
+  comfort: "/products/soft-mattress.webp",
+  smarti: "/products/classic-mattress.webp",
+  softmore: "/products/soft-mattress.webp",
+  bravo: "/products/soft-mattress.webp",
+}
+
+// Stand-in pictures, labelled as such on the site. Remove a slug once its real photo is in imageMap.
+const genericPhotos = ["bio-eco", "comfort", "smarti", "softmore", "bravo"]
+
+// Optional close-up, shown under the main photo.
+const closeUpMap: Record<string, string> = {
+  "eco-tobra": "/products/eco-tobra-2.webp",
 }
 
 const rangeFor = (slug: string) => {
@@ -226,9 +238,13 @@ export const products: Product[] = rawProducts.map((p) => ({
   ...p,
   priceRange: p.priceRange ?? rangeFor(p.slug),
   sizes: p.sizes ?? [],
-  image: imageMap[p.slug] ?? "/products/classic-mattress.png",
+  image: imageMap[p.slug] ?? "/products/classic-mattress.webp",
+  closeUp: closeUpMap[p.slug],
+  genericPhoto: genericPhotos.includes(p.slug),
 }))
 
 export const WHATSAPP_URL = "https://wa.me/995555591306"
+// Opens a chat that already names the mattress, so the shop knows what is being asked about.
+export const whatsappFor = (name: string) => `${WHATSAPP_URL}?text=${encodeURIComponent(name)}`
 export const PHONE = "+995 555 59 13 06"
 export const PHONE_TEL = "tel:+995555591306"

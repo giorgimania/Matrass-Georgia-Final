@@ -1,9 +1,10 @@
 "use client"
 
 import { Phone } from "lucide-react"
+import { useState } from "react"
 import { Logo } from "@/components/logo"
 import { type Lang } from "@/lib/i18n"
-import { products, type Product, WHATSAPP_URL, PHONE, PHONE_TEL } from "@/lib/products"
+import { products, type Product, WHATSAPP_URL, whatsappFor, PHONE, PHONE_TEL } from "@/lib/products"
 import { prices } from "@/lib/prices"
 import { cn } from "@/lib/utils"
 import { PriceCalculator } from "./price-calculator"
@@ -34,20 +35,20 @@ export function PageShell({
 }
 
 /* ---------- COVER SPREAD ---------- */
-export function CoverLeft() {
+export function CoverLeft({ tr }: { tr: Tr }) {
   return (
     <PageShell side="left" className="items-center justify-center bg-purple px-8 text-center text-white max-md:rounded-none">
       <Logo className="h-24 w-24" />
       <p className="mt-5 font-serif text-2xl font-semibold">Matrass Georgia</p>
-      <p className="mt-1 font-serif text-sm text-salmon">Premium Quality</p>
+      <p className="mt-1 font-serif text-sm">{tr("footer.premium")}</p>
     </PageShell>
   )
 }
 
 export function CoverRight({ lang, tr }: { lang: Lang; tr: Tr }) {
   return (
-    <PageShell side="right" className="justify-center bg-[#fdfcfa] px-10 max-md:py-8">
-      <h2 className={cn("text-3xl font-bold leading-tight text-text-dark sm:text-4xl", lang === "ge" ? "font-georgian" : "font-serif")}>
+    <PageShell side="right" className="justify-center bg-[#fdfcfa] px-10 py-8">
+      <h2 className={cn("mt-auto text-3xl font-bold leading-tight text-text-dark sm:text-4xl", lang === "ge" ? "font-georgian" : "font-serif")}>
         {tr("catalog.collection")}
       </h2>
       <div className="my-5 h-0.5 w-20 rounded-full bg-purple" />
@@ -71,45 +72,56 @@ export function ProductLeft({
   lang: Lang
   tr: Tr
 }) {
+  const half = Math.ceil(product.sizes.length / 2)
+  const [choice, setChoice] = useState("")
+  const name = lang === "ge" ? product.nameGe : product.nameEn
   return (
     <PageShell side="left" className="bg-[#fdfcfa] px-6 py-4 md:px-8 md:py-6">
       <div className="hidden items-start justify-between md:flex">
         <Logo className="h-5 w-5 text-purple" />
-        <span className="font-serif text-xs text-text-mid/60">{pageNum}</span>
+        <span className="font-serif text-xs text-text-mid">{pageNum}</span>
       </div>
 
       <h3 className={cn("text-2xl font-bold leading-tight text-text-dark md:mt-2", lang === "ge" ? "font-georgian" : "font-serif")}>
         {product.nameGe}
       </h3>
-      <p className="font-serif text-base italic text-text-mid">{product.nameEn}</p>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <p className="font-serif text-base italic text-text-mid">{product.nameEn}</p>
+        <span className="rounded-full bg-purple-light px-3 py-0.5 text-xs font-medium text-text-dark">
+          {lang === "ge" ? product.categoryGe : product.category}
+        </span>
+      </div>
       <div className="my-2 h-0.5 w-12 md:my-3 shrink-0 rounded-full bg-purple" />
 
       {/* Long descriptions scroll here so the price and buttons always stay visible; on phones they come last, in full */}
-      <p className={cn("text-[15px] leading-[1.8] text-text-mid [scrollbar-width:thin] max-md:order-last max-md:mt-5 md:min-h-12 md:flex-1 md:overflow-y-auto md:pr-1 md:text-[13px]", lang === "ge" && "font-georgian")}>
+      <p className={cn("text-[15px] leading-[1.8] text-text-mid [scrollbar-width:thin] max-md:order-last max-md:mt-5 md:min-h-12 md:flex-1 md:overflow-y-auto md:pr-1 md:text-sm md:leading-[1.7]", lang === "ge" && "font-georgian")}>
         {lang === "ge" ? product.descGe : product.descEn}
       </p>
 
-      {prices[product.slug] && <PriceCalculator key={product.slug} slug={product.slug} />}
+      {prices[product.slug] && <PriceCalculator slug={product.slug} onChoice={setChoice} />}
 
       {/* Size / price table, for products without a width x length price sheet */}
       {product.sizes.length > 0 && (
-        <div className="mt-3 shrink-0 [scrollbar-width:thin] md:max-h-32 md:overflow-y-auto">
-          <table className="w-full text-sm md:text-[12px]">
-            <thead>
-              <tr className="text-left text-text-mid/70">
-                <th className="pb-1 font-medium">{tr("catalog.size")}</th>
-                <th className="pb-1 text-right font-medium">{tr("catalog.price")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {product.sizes.map((row, i) => (
-                <tr key={row.size} className={i % 2 === 1 ? "bg-off-white" : ""}>
-                  <td className="py-1.5 pl-1 md:py-0.5 text-text-dark">{row.size}</td>
-                  <td className="py-1.5 pr-1 md:py-0.5 text-right font-semibold text-purple">{row.price}</td>
+        <div className="mt-3 grid shrink-0 grid-cols-2 gap-5">
+          {/* two short columns, so every size and price shows at once */}
+          {[product.sizes.slice(0, half), product.sizes.slice(half)].map((rows, i) => (
+            <table key={i} className="w-full self-start text-sm">
+              <thead>
+                <tr className="text-left text-xs text-text-mid">
+                  <th className="pb-1 font-medium">{tr("catalog.size")}</th>
+                  <th className="pb-1 text-right font-medium">{tr("catalog.price")}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {rows.map((row) => (
+                  <tr key={row.size} className="border-t border-soft-grey">
+                    <td className="py-1.5 text-text-dark md:py-0.5">{row.size}</td>
+                    <td className="py-1.5 text-right font-semibold text-purple md:py-0.5">{row.price}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ))}
         </div>
       )}
 
@@ -122,24 +134,19 @@ export function ProductLeft({
         </p>
       )}
 
-      <div className="mt-auto shrink-0 pt-3">
-        <span className="inline-block rounded-full bg-purple-light px-3 py-1 text-[11px] font-medium text-purple">
-          {lang === "ge" ? product.categoryGe : product.category}
-        </span>
-        <div className="mt-3 flex items-center gap-3 text-sm font-semibold md:mt-2 md:gap-4 md:text-xs">
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[#128C4B] hover:underline max-md:flex max-md:h-12 max-md:flex-1 max-md:items-center max-md:justify-center max-md:rounded-full max-md:border max-md:border-current"
-          >
-            WhatsApp
-          </a>
-          <a href={PHONE_TEL} className="inline-flex items-center gap-1 text-purple hover:underline max-md:h-12 max-md:flex-1 max-md:justify-center max-md:rounded-full max-md:bg-purple max-md:text-white">
-            <Phone className="h-3 w-3" />
-            {tr("catalog.call")}
-          </a>
-        </div>
+      <div className="mt-auto flex shrink-0 items-center gap-3 pt-4 text-sm font-semibold">
+        <a
+          href={whatsappFor(choice ? `${name}, ${choice}` : name)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex h-12 flex-1 items-center justify-center rounded-full bg-[#0F7A41] text-white transition-opacity hover:opacity-90 md:h-10"
+        >
+          WhatsApp
+        </a>
+        <a href={PHONE_TEL} className="flex h-12 flex-1 items-center justify-center gap-1.5 rounded-full bg-purple text-white transition-opacity hover:opacity-90 md:h-10">
+          <Phone className="h-3.5 w-3.5" />
+          {tr("catalog.call")}
+        </a>
       </div>
     </PageShell>
   )
@@ -156,39 +163,37 @@ export function ProductRight({
   lang: Lang
   tr: Tr
 }) {
+  const name = lang === "ge" ? product.nameGe : product.nameEn
   return (
-    <PageShell side="right" className="items-center justify-center bg-white p-8">
-      <div className="relative flex h-full w-full items-center justify-center">
-        <div className="pointer-events-none absolute inset-6 rounded-2xl bg-purple-light/40 blur-xl" />
-        <div className="relative flex h-[88%] w-[88%] flex-col overflow-hidden rounded-2xl bg-off-white shadow-[0_10px_30px_rgba(26,26,26,0.08)]">
-          <img
-            src={product.image || "/placeholder.svg"}
-            alt={lang === "ge" ? product.nameGe : product.nameEn}
-            className="h-full w-full object-cover max-lg:object-contain"
-          />
-          <span
-            className={cn(
-              "absolute inset-x-0 bottom-0 bg-gradient-to-t from-text-dark/70 to-transparent px-4 pb-3 pt-8 text-center text-sm font-semibold text-white",
-              lang === "ge" ? "font-georgian" : "font-serif",
-            )}
-          >
-            {lang === "ge" ? product.nameGe : product.nameEn}
-          </span>
-        </div>
-        <span className="absolute bottom-0 right-0 font-serif text-xs text-text-mid/60">{pageNum}</span>
-      </div>
+    // same off-white as the photos, so they melt into the page
+    <PageShell side="right" className={cn("relative items-center justify-center bg-off-white", product.closeUp && "gap-4 p-6")}>
+      <img src={product.image} alt={name} className={cn("min-h-0 w-full object-contain", product.closeUp && "flex-1")} />
+      {product.closeUp && (
+        <img src={product.closeUp} alt={`${name}, ${tr("catalog.closeUp")}`} className="aspect-[4/3] min-h-0 max-w-full flex-1 rounded-xl object-contain" />
+      )}
+      {product.genericPhoto && <PhotoSoon tr={tr} />}
+      <span className="absolute bottom-5 right-6 font-serif text-xs text-text-mid">{pageNum}</span>
     </PageShell>
   )
 }
 
+// Marks a stand-in picture, so nobody takes it for the mattress itself. Needs a relative parent.
+export function PhotoSoon({ tr }: { tr: Tr }) {
+  return (
+    <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs text-text-mid">
+      {tr("catalog.photoSoon")}
+    </span>
+  )
+}
+
 /* ---------- BACK COVER (full spread) ---------- */
-export function BackCover() {
+export function BackCover({ tr }: { tr: Tr }) {
   return (
     <div className="flex h-full w-full flex-col items-center justify-center rounded-md bg-purple px-8 text-center text-white">
       <Logo className="h-28 w-28" />
       <p className="mt-6 font-serif text-2xl font-semibold">Matrass Georgia</p>
       <p className="mt-4 text-sm text-white/80">{PHONE}</p>
-      <p className="text-sm text-white/80">{"ტარიელ ფუტკარაძის 2, თბილისი"}</p>
+      <p className="text-sm text-white/80">{tr("contact.address")}</p>
       <a
         href={WHATSAPP_URL}
         target="_blank"
@@ -214,9 +219,9 @@ export const spreads: Spread[] = [
 ]
 
 export function LeftPage({ spread, lang, tr }: { spread: Spread; lang: Lang; tr: Tr }) {
-  if (spread.type === "cover") return <CoverLeft />
-  if (spread.type === "back") return <BackCover />
-  return <ProductLeft product={spread.product} pageNum={spread.index * 2 + 2} lang={lang} tr={tr} />
+  if (spread.type === "cover") return <CoverLeft tr={tr} />
+  if (spread.type === "back") return <BackCover tr={tr} />
+  return <ProductLeft key={spread.product.slug} product={spread.product} pageNum={spread.index * 2 + 2} lang={lang} tr={tr} />
 }
 
 export function RightPage({ spread, lang, tr }: { spread: Spread; lang: Lang; tr: Tr }) {

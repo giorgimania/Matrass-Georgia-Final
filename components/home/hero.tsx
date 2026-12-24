@@ -30,7 +30,7 @@ export function Hero() {
 
   return (
     <section className="relative overflow-hidden bg-off-white">
-      <div className="mx-auto grid max-w-6xl items-center gap-8 px-6 py-16 max-md:gap-0 max-md:py-10 lg:grid-cols-2 lg:gap-4 lg:py-20">
+      <div className="mx-auto grid max-w-6xl items-center gap-8 px-6 py-16 max-md:gap-0 max-md:py-10 lg:grid-cols-2 lg:gap-4 lg:py-8">
         {/* Left text */}
         <motion.div
           // no fade: starting invisible left phones with a blank page until the scripts had loaded
@@ -52,7 +52,7 @@ export function Hero() {
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <Link
               href="/products"
-              className="group inline-flex items-center gap-2 rounded-full bg-purple px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(187,0,255,0.25)] transition-transform duration-200 hover:scale-[1.03]"
+              className="group inline-flex items-center justify-center gap-2 max-sm:w-full rounded-full bg-purple px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(187,0,255,0.25)] transition-transform duration-200 hover:scale-[1.03]"
             >
               {tr("hero.catalog")}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -61,7 +61,7 @@ export function Hero() {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-purple bg-white px-7 py-3.5 text-sm font-semibold text-purple transition-transform duration-200 hover:scale-[1.03]"
+              className="inline-flex items-center justify-center gap-2 rounded-full border max-sm:w-full border-purple bg-white px-7 py-3.5 text-sm font-semibold text-purple transition-transform duration-200 hover:scale-[1.03]"
             >
               <MessageCircle className="h-4 w-4" />
               {tr("hero.whatsapp")}

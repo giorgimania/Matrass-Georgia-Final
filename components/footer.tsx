@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { Logo } from "./logo"
 import { useLang } from "@/lib/i18n"
+import { PHONE, PHONE_TEL } from "@/lib/products"
 import { cn } from "@/lib/utils"
 
 const links = [
@@ -33,7 +34,7 @@ export function Footer() {
               <li key={l.href}>
                 <Link
                   href={l.href}
-                  className={cn("inline-block py-3 text-sm text-white/60 transition-colors hover:text-white", geFont)}
+                  className={cn("inline-block py-3 text-sm text-white/70 transition-colors hover:text-white", geFont)}
                 >
                   {tr(l.key)}
                 </Link>
@@ -41,9 +42,16 @@ export function Footer() {
             ))}
           </ul>
         </nav>
+
+        <div className="text-sm">
+          <a href={PHONE_TEL} className="inline-block py-3 text-base font-semibold hover:underline">
+            {PHONE}
+          </a>
+          <p className={cn("text-white/70", geFont)}>{tr("contact.address")}</p>
+        </div>
       </div>
       <div className="border-t border-white/10 py-5">
-        <p className="text-center text-xs text-white/40">
+        <p className="text-center text-xs text-white/60">
           © 2026 Matrass Georgia. {tr("footer.rights")}.
         </p>
       </div>

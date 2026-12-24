@@ -11,6 +11,7 @@ export const t: Dict = {
   "nav.home": { ge: "მთავარი", en: "Home" },
   "nav.products": { ge: "პროდუქცია", en: "Products" },
   "nav.about": { ge: "ჩვენ შესახებ", en: "About" },
+  "nav.menu": { ge: "მენიუ", en: "Menu" },
   "nav.contact": { ge: "კონტაქტი", en: "Contact" },
 
   "nav.mattresses": { ge: "მატრასები", en: "Mattresses" },
@@ -50,7 +51,6 @@ export const t: Dict = {
   },
 
   "featured.title": { ge: "ჩვენი მატრასები", en: "Our Mattresses" },
-  "featured.subtitle": { ge: "დაათვალიერეთ ჩვენი კატალოგი ქვემოთ", en: "Turn the pages of our catalog below" },
   "featured.open": { ge: "კატალოგში გახსნა", en: "Open in Catalog" },
 
   "stats.products": { ge: "პროდუქტი", en: "Products" },
@@ -62,7 +62,11 @@ export const t: Dict = {
   "catalog.back": { ge: "მთავარზე დაბრუნება", en: "Back to Home" },
   "catalog.collection": { ge: "კოლექცია 2026", en: "Collection 2026" },
   "catalog.tagline": { ge: "შექმნილია იდეალური ძილისთვის", en: "Crafted for perfect sleep" },
-  "catalog.photoSoon": { ge: "ფოტო მალე", en: "photo coming soon" },
+  "catalog.photoSoon": { ge: "რეალური ფოტო მალე", en: "Real photo coming soon" },
+  "catalog.prev": { ge: "წინა გვერდი", en: "Previous page" },
+  "catalog.next": { ge: "შემდეგი გვერდი", en: "Next page" },
+  "catalog.choose": { ge: "აირჩიეთ მატრასი", en: "Choose a mattress" },
+  "catalog.closeUp": { ge: "ახლო ხედი", en: "close-up" },
   "catalog.size": { ge: "ზომა (სმ)", en: "Size (cm)" },
   "catalog.price": { ge: "ფასი (₾)", en: "Price (₾)" },
   "catalog.call": { ge: "დარეკვა", en: "Call" },
@@ -125,6 +129,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     const stored = localStorage.getItem("matrass-lang") as Lang | null
     if (stored === "ge" || stored === "en") setLangState(stored)
   }, [])
+
+  // screen readers and browser translation follow this
+  useEffect(() => {
+    document.documentElement.lang = lang === "ge" ? "ka" : "en"
+  }, [lang])
 
   const setLang = (l: Lang) => {
     setLangState(l)

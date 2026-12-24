@@ -11,8 +11,8 @@ export default function HomePage() {
       <Navbar />
       <main>
         <Hero />
-        <WhyChooseUs />
         <FeaturedProducts />
+        <WhyChooseUs />
         <Stats />
       </main>
       <Footer />

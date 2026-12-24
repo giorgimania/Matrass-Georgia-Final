@@ -17,10 +17,10 @@ export function WhyChooseUs() {
   ]
 
   return (
-    <section className="bg-white py-16 sm:py-20">
+    <section className="bg-off-white py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-6">
         <Reveal>
-          <h2 className={cn("mb-14 text-center text-3xl font-bold text-text-dark sm:text-4xl", geFont)}>
+          <h2 className={cn("mb-10 text-3xl font-bold text-text-dark sm:text-4xl", geFont)}>
             {tr("why.title")}
           </h2>
         </Reveal>

@@ -42,19 +42,19 @@ export function Stats() {
     <section className="bg-[#F3E0FF] py-16 sm:py-20">
       <div className="mx-auto grid max-w-4xl grid-cols-1 gap-10 px-6 text-center sm:grid-cols-3">
         <div>
-          <p className="font-serif text-5xl font-bold text-purple sm:text-6xl">
+          <p className="font-serif text-5xl font-bold text-purple sm:text-4xl lg:text-6xl">
             <Counter target={products.length} />
           </p>
           <p className={cn("mt-2 text-sm uppercase tracking-wider text-text-mid", label)}>{tr("stats.products")}</p>
         </div>
         <div>
-          <p className="font-serif text-5xl font-bold text-purple sm:text-6xl">
+          <p className="font-serif text-5xl font-bold text-purple sm:text-4xl lg:text-6xl">
             <Counter target={100} suffix="%" />
           </p>
           <p className={cn("mt-2 text-sm uppercase tracking-wider text-text-mid", label)}>{tr("stats.quality")}</p>
         </div>
         <div>
-          <p className="font-serif text-5xl font-bold text-purple sm:text-6xl">{tr("stats.fast")}</p>
+          <p className="font-serif text-5xl font-bold text-purple sm:text-4xl lg:text-6xl">{tr("stats.fast")}</p>
           <p className={cn("mt-2 text-sm uppercase tracking-wider text-text-mid", label)}>{tr("stats.delivery")}</p>
         </div>
       </div>

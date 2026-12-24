@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { useLang } from "@/lib/i18n"
 import { CURRENCY, prices } from "@/lib/prices"
 import { cn } from "@/lib/utils"
@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils"
 // Widths up to this are labelled as a one-person bed.
 const ONE_PERSON_MAX = 90
 
-export function PriceCalculator({ slug }: { slug: string }) {
+export function PriceCalculator({ slug, onChoice }: { slug: string; onChoice: (choice: string) => void }) {
   const { lang, tr } = useLang()
   const sizes = Object.keys(prices[slug]).map((k) => k.split("x").map(Number))
   const widths = [...new Set(sizes.map(([w]) => w))].sort((a, b) => a - b)
@@ -18,6 +18,11 @@ export function PriceCalculator({ slug }: { slug: string }) {
   const [length, setLength] = useState(lengthsFor(width)[0])
   const lengths = lengthsFor(width)
   const price = prices[slug][`${width}x${length}`]
+
+  // the WhatsApp message carries the size and price shown here
+  useEffect(() => {
+    onChoice(`${width}x${length}, ${price} ${CURRENCY}`)
+  }, [width, length, price, onChoice])
 
   const changeWidth = (w: number) => {
     setWidth(w)

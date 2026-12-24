@@ -22,12 +22,12 @@ function CatalogInner() {
       <div className="mx-auto flex max-w-6xl flex-col px-4 pt-3 md:h-full md:px-10 md:pb-5 md:pt-6">
         {/* Header bar above the book */}
         <div className="mb-3 flex shrink-0 items-center justify-between md:mb-4">
-          <p className={cn("text-sm tracking-wide text-text-mid/70", lang === "ge" ? "font-georgian" : "font-serif")}>
+          <p className={cn("text-sm tracking-wide text-text-mid", lang === "ge" ? "font-georgian" : "font-serif")}>
             {tr("catalog.title")}
           </p>
           <Link
             href="/"
-            className={cn("-my-3 inline-flex items-center gap-1.5 py-3 text-sm text-purple transition-opacity hover:opacity-70", lang === "ge" && "font-georgian")}
+            className={cn("-my-3 inline-flex items-center gap-1.5 py-3 text-sm text-text-dark transition-opacity hover:opacity-70", lang === "ge" && "font-georgian")}
           >
             <ArrowLeft className="h-4 w-4" />
             {tr("catalog.back")}
