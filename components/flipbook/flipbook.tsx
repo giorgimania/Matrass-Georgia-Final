@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { useLang } from "@/lib/i18n"
 import { usePageSound } from "@/lib/use-page-sound"
-import { LeftPage, PhotoSoon, RightPage, spreads } from "./pages"
+import { LeftPage, PhotoLabel, RightPage, spreads } from "./pages"
 import { cn } from "@/lib/utils"
 
 export function Flipbook({ initialSpread = 0 }: { initialSpread?: number }) {
@@ -232,15 +232,20 @@ export function Flipbook({ initialSpread = 0 }: { initialSpread?: number }) {
                 className="aspect-[4/3] w-full bg-off-white object-contain"
               />
             )}
-            {mobileCur.type === "product" && mobileCur.product.genericPhoto && <PhotoSoon tr={tr} />}
+            {mobileCur.type === "product" && mobileCur.product.genericPhoto && (
+              <PhotoLabel>{tr("catalog.photoSoon")}</PhotoLabel>
+            )}
             <LeftPage spread={mobileCur} lang={lang} tr={tr} />
-            {mobileCur.type === "product" && mobileCur.product.closeUp && (
-              <img
-                src={mobileCur.product.closeUp}
-                alt={`${lang === "ge" ? mobileCur.product.nameGe : mobileCur.product.nameEn}, ${tr("catalog.closeUp")}`}
-                loading="lazy"
-                className="aspect-[4/3] w-full bg-off-white object-contain"
-              />
+            {mobileCur.type === "product" && mobileCur.product.realPhoto && (
+              <div className="relative">
+                <img
+                  src={mobileCur.product.realPhoto}
+                  alt={`${lang === "ge" ? mobileCur.product.nameGe : mobileCur.product.nameEn}, ${tr("catalog.realPhoto")}`}
+                  loading="lazy"
+                  className="aspect-[4/3] w-full bg-off-white object-contain"
+                />
+                <PhotoLabel className="bottom-3 right-3">{tr("catalog.realPhoto")}</PhotoLabel>
+              </div>
             )}
             {mobileCur.type === "cover" && <RightPage spread={mobileCur} lang={lang} tr={tr} />}
           </motion.div>

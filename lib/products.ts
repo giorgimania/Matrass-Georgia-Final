@@ -9,7 +9,7 @@ export interface Product {
   category: Category
   categoryGe: string
   image: string
-  closeUp?: string
+  realPhoto?: string
   genericPhoto?: boolean
   priceRange: string
   descEn: string
@@ -35,7 +35,7 @@ const cat = (c: Category): string => {
 const s = (arr: [number, number][]) => arr.map(([size, price]) => ({ size, price }))
 
 // Products listed in lib/prices.ts take their prices from there; only the others carry their own.
-const rawProducts: (Omit<Product, "image" | "closeUp" | "genericPhoto" | "priceRange" | "sizes"> &
+const rawProducts: (Omit<Product, "image" | "realPhoto" | "genericPhoto" | "priceRange" | "sizes"> &
   Partial<Pick<Product, "priceRange" | "sizes">>)[] = [
   {
     slug: "bio-eco",
@@ -203,16 +203,17 @@ const rawProducts: (Omit<Product, "image" | "closeUp" | "genericPhoto" | "priceR
   },
 ]
 
-// Every picture is a 4:3 WebP on the brand off-white (#F8F6F2).
+// Every picture is a 4:3 WebP on the brand off-white (#F8F6F2). The -float ones are AI-made studio views with the real
+// label put back on; the photo each was made from is in realPhotoMap.
 const imageMap: Record<string, string> = {
-  "bio-memory-orthopedic": "/products/bio-memory-orthopedic.webp",
-  "eco-tobra": "/products/eco-tobra.webp",
-  elegance: "/products/elegance.webp",
-  "memory-therapy-anatomic": "/products/memory-therapy-anatomic.webp",
-  planeta: "/products/planeta.webp",
-  prestige: "/products/prestige.webp",
-  "ultra-bag": "/products/ultra-bag.webp",
-  focus: "/products/focus.webp",
+  "bio-memory-orthopedic": "/products/bio-memory-orthopedic-float.webp",
+  "eco-tobra": "/products/eco-tobra-float.webp",
+  elegance: "/products/elegance-float.webp",
+  "memory-therapy-anatomic": "/products/memory-therapy-anatomic-float.webp",
+  planeta: "/products/planeta-float.webp",
+  prestige: "/products/prestige-float.webp",
+  "ultra-bag": "/products/ultra-bag-float.webp",
+  focus: "/products/focus-float.webp",
   // no real photo yet: see genericPhotos
   "bio-eco": "/products/bio-mattress.webp",
   comfort: "/products/soft-mattress.webp",
@@ -224,9 +225,16 @@ const imageMap: Record<string, string> = {
 // Stand-in pictures, labelled as such on the site. Remove a slug once its real photo is in imageMap.
 const genericPhotos = ["bio-eco", "comfort", "smarti", "softmore", "bravo"]
 
-// Optional close-up, shown under the main photo.
-const closeUpMap: Record<string, string> = {
+// The real photo, shown under the floating picture so customers also see the actual mattress.
+const realPhotoMap: Record<string, string> = {
+  "bio-memory-orthopedic": "/products/bio-memory-orthopedic.webp",
   "eco-tobra": "/products/eco-tobra-2.webp",
+  elegance: "/products/elegance.webp",
+  "memory-therapy-anatomic": "/products/memory-therapy-anatomic.webp",
+  planeta: "/products/planeta.webp",
+  prestige: "/products/prestige.webp",
+  "ultra-bag": "/products/ultra-bag.webp",
+  focus: "/products/focus.webp",
 }
 
 const rangeFor = (slug: string) => {
@@ -239,7 +247,7 @@ export const products: Product[] = rawProducts.map((p) => ({
   priceRange: p.priceRange ?? rangeFor(p.slug),
   sizes: p.sizes ?? [],
   image: imageMap[p.slug] ?? "/products/classic-mattress.webp",
-  closeUp: closeUpMap[p.slug],
+  realPhoto: realPhotoMap[p.slug],
   genericPhoto: genericPhotos.includes(p.slug),
 }))
 

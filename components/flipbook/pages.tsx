@@ -166,22 +166,25 @@ export function ProductRight({
   const name = lang === "ge" ? product.nameGe : product.nameEn
   return (
     // same off-white as the photos, so they melt into the page
-    <PageShell side="right" className={cn("relative items-center justify-center bg-off-white", product.closeUp && "gap-4 p-6")}>
-      <img src={product.image} alt={name} className={cn("min-h-0 w-full object-contain", product.closeUp && "flex-1")} />
-      {product.closeUp && (
-        <img src={product.closeUp} alt={`${name}, ${tr("catalog.closeUp")}`} className="aspect-[4/3] min-h-0 max-w-full flex-1 rounded-xl object-contain" />
+    <PageShell side="right" className={cn("relative items-center justify-center bg-off-white", product.realPhoto && "gap-4 p-6")}>
+      <img src={product.image} alt={name} className={cn("min-h-0 w-full object-contain", product.realPhoto && "flex-[3]")} />
+      {product.realPhoto && (
+        <div className="relative flex min-h-0 max-w-full flex-[2]">
+          <img src={product.realPhoto} alt={`${name}, ${tr("catalog.realPhoto")}`} className="aspect-[4/3] h-full rounded-xl object-contain" />
+          <PhotoLabel className="bottom-2 right-2">{tr("catalog.realPhoto")}</PhotoLabel>
+        </div>
       )}
-      {product.genericPhoto && <PhotoSoon tr={tr} />}
+      {product.genericPhoto && <PhotoLabel>{tr("catalog.photoSoon")}</PhotoLabel>}
       <span className="absolute bottom-5 right-6 font-serif text-xs text-text-mid">{pageNum}</span>
     </PageShell>
   )
 }
 
-// Marks a stand-in picture, so nobody takes it for the mattress itself. Needs a relative parent.
-export function PhotoSoon({ tr }: { tr: Tr }) {
+// Says what a picture is: a real photo, or a stand-in until there is one. Needs a relative parent.
+export function PhotoLabel({ children, className = "left-3 top-3" }: { children: React.ReactNode; className?: string }) {
   return (
-    <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs text-text-mid">
-      {tr("catalog.photoSoon")}
+    <span className={cn("absolute rounded-full bg-white/90 px-3 py-1 text-xs text-text-mid", className)}>
+      {children}
     </span>
   )
 }

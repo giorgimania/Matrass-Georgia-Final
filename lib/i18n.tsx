@@ -66,7 +66,7 @@ export const t: Dict = {
   "catalog.prev": { ge: "წინა გვერდი", en: "Previous page" },
   "catalog.next": { ge: "შემდეგი გვერდი", en: "Next page" },
   "catalog.choose": { ge: "აირჩიეთ მატრასი", en: "Choose a mattress" },
-  "catalog.closeUp": { ge: "ახლო ხედი", en: "close-up" },
+  "catalog.realPhoto": { ge: "რეალური ფოტო", en: "Real photo" },
   "catalog.size": { ge: "ზომა (სმ)", en: "Size (cm)" },
   "catalog.price": { ge: "ფასი (₾)", en: "Price (₾)" },
   "catalog.call": { ge: "დარეკვა", en: "Call" },
