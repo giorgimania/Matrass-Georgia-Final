@@ -4,7 +4,9 @@ import { Phone } from "lucide-react"
 import { Logo } from "@/components/logo"
 import { type Lang } from "@/lib/i18n"
 import { products, type Product, WHATSAPP_URL, PHONE, PHONE_TEL } from "@/lib/products"
+import { prices } from "@/lib/prices"
 import { cn } from "@/lib/utils"
+import { PriceCalculator } from "./price-calculator"
 
 type Tr = (k: string) => string
 
@@ -70,25 +72,28 @@ export function ProductLeft({
   tr: Tr
 }) {
   return (
-    <PageShell side="left" className="bg-[#fdfcfa] px-8 py-7">
+    <PageShell side="left" className="bg-[#fdfcfa] px-6 py-5 md:px-8 md:py-6">
       <div className="flex items-start justify-between">
         <Logo className="h-5 w-5 text-purple" />
         <span className="font-serif text-xs text-text-mid/60">{pageNum}</span>
       </div>
 
-      <h3 className={cn("mt-4 text-2xl font-bold leading-tight text-text-dark", lang === "ge" ? "font-georgian" : "font-serif")}>
+      <h3 className={cn("mt-2 text-2xl font-bold leading-tight text-text-dark", lang === "ge" ? "font-georgian" : "font-serif")}>
         {product.nameGe}
       </h3>
       <p className="font-serif text-base italic text-text-mid">{product.nameEn}</p>
-      <div className="my-3 h-0.5 w-12 rounded-full bg-purple" />
+      <div className="my-3 h-0.5 w-12 shrink-0 rounded-full bg-purple" />
 
-      <p className={cn("text-[13px] leading-[1.8] text-text-mid", lang === "ge" && "font-georgian")}>
+      {/* Long descriptions scroll here so the price and buttons always stay visible */}
+      <p className={cn("min-h-12 flex-1 overflow-y-auto pr-1 text-[13px] leading-[1.8] text-text-mid [scrollbar-width:thin]", lang === "ge" && "font-georgian")}>
         {lang === "ge" ? product.descGe : product.descEn}
       </p>
 
-      {/* Size / price table */}
+      {prices[product.slug] && <PriceCalculator key={product.slug} slug={product.slug} />}
+
+      {/* Size / price table, for products without a width x length price sheet */}
       {product.sizes.length > 0 && (
-        <div className="mt-4 max-h-40 overflow-y-auto hide-scrollbar">
+        <div className="mt-3 max-h-32 shrink-0 overflow-y-auto [scrollbar-width:thin]">
           <table className="w-full text-[12px]">
             <thead>
               <tr className="text-left text-text-mid/70">
@@ -117,11 +122,11 @@ export function ProductLeft({
         </p>
       )}
 
-      <div className="mt-auto pt-4">
+      <div className="mt-auto shrink-0 pt-3">
         <span className="inline-block rounded-full bg-purple-light px-3 py-1 text-[11px] font-medium text-purple">
           {lang === "ge" ? product.categoryGe : product.category}
         </span>
-        <div className="mt-3 flex items-center gap-4 text-xs font-semibold">
+        <div className="mt-2 flex items-center gap-4 text-xs font-semibold">
           <a
             href={WHATSAPP_URL}
             target="_blank"

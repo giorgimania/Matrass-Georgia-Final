@@ -17,10 +17,11 @@ function CatalogInner() {
   const initial = slug ? slugToSpreadIndex(slug) : 0
 
   return (
-    <main className="min-h-screen bg-off-white">
-      <div className="mx-auto max-w-6xl px-6 pb-24 pt-10">
+    // fills the screen below the 65px navbar without page scrolling; very short screens still scroll
+    <main className="h-[calc(100dvh-65px)] min-h-[590px] overflow-hidden md:min-h-[480px] bg-off-white">
+      <div className="mx-auto flex h-full max-w-6xl flex-col px-6 pb-3 pt-4 md:px-10 md:pb-5 md:pt-6">
         {/* Header bar above the book */}
-        <div className="mb-10 flex items-center justify-between">
+        <div className="mb-4 flex shrink-0 items-center justify-between">
           <p className={cn("text-sm tracking-wide text-text-mid/70", lang === "ge" ? "font-georgian" : "font-serif")}>
             {tr("catalog.title")}
           </p>

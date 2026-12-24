@@ -69,6 +69,12 @@ export const t: Dict = {
   "catalog.contactPrice": { ge: "დაგვიკავშირდით ფასისთვის", en: "Contact for price" },
   "catalog.sale": { ge: "ფასდაკლება", en: "On Sale" },
 
+  "calc.width": { ge: "სიგანე (სმ)", en: "Width (cm)" },
+  "calc.length": { ge: "სიგრძე (სმ)", en: "Length (cm)" },
+  "calc.onePerson": { ge: "1 ადამიანი", en: "1 person" },
+  "calc.retail": { ge: "საცალო ფასი", en: "Retail price" },
+  "calc.contact": { ge: "ამ ზომაზე დაგვიკავშირდით", en: "Contact us for this size" },
+
   "about.title": { ge: "ჩვენ შესახებ", en: "About Us" },
   "about.body": {
     ge: "მატრას ჯორჯია — პრემიუმ მატრასების მწარმოებელი, დაფუძნებული თბილისში. ჩვენ ვამზადებთ თითოეულ მატრასს საუკეთესო მასალებისგან.",

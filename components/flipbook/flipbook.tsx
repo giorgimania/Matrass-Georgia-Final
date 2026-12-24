@@ -43,6 +43,8 @@ export function Flipbook({ initialSpread = 0 }: { initialSpread?: number }) {
   // keyboard
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      // arrow keys inside a size dropdown change the size, not the page
+      if (e.target instanceof HTMLSelectElement) return
       if (e.key === "ArrowRight") goNext()
       if (e.key === "ArrowLeft") goPrev()
     }
@@ -64,11 +66,10 @@ export function Flipbook({ initialSpread = 0 }: { initialSpread?: number }) {
   const cur = spreads[index]
 
   return (
-    <div className="flex flex-col items-center">
+    <div className="flex min-h-0 flex-1 flex-col items-center">
       {/* ===== DESKTOP: two-page book ===== */}
       <div
-        className="group relative hidden md:block book-perspective"
-        style={{ width: 900, height: 580 }}
+        className="group relative hidden max-h-[580px] min-h-0 w-full max-w-[900px] flex-1 md:block book-perspective"
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
       >
@@ -163,7 +164,7 @@ export function Flipbook({ initialSpread = 0 }: { initialSpread?: number }) {
 
       {/* ===== MOBILE: single page ===== */}
       <div
-        className="relative w-full max-w-sm md:hidden book-perspective"
+        className="relative flex min-h-0 w-full max-w-sm flex-1 flex-col md:hidden book-perspective"
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
       >
@@ -175,7 +176,7 @@ export function Flipbook({ initialSpread = 0 }: { initialSpread?: number }) {
             animate={{ rotateY: 0, opacity: 1 }}
             exit={{ rotateY: -25, opacity: 0 }}
             transition={{ duration: 0.5, ease: "easeInOut" }}
-            className="relative grid min-h-[480px] w-full overflow-hidden rounded-md bg-white shadow-[0_20px_50px_rgba(26,26,26,0.16)]"
+            className="relative min-h-0 w-full flex-1 overflow-hidden rounded-md bg-white shadow-[0_20px_50px_rgba(26,26,26,0.16)]"
           >
             {/* On mobile show the "content" page: cover-right, product-left (info), or back */}
             {cur.type === "product" ? (
@@ -188,7 +189,7 @@ export function Flipbook({ initialSpread = 0 }: { initialSpread?: number }) {
           </motion.div>
         </AnimatePresence>
 
-        <div className="mt-6 flex items-center justify-center gap-6">
+        <div className="mt-4 flex items-center justify-center gap-6">
           <button
             onClick={goPrev}
             disabled={index <= 0}
@@ -209,7 +210,7 @@ export function Flipbook({ initialSpread = 0 }: { initialSpread?: number }) {
       </div>
 
       {/* Page counter */}
-      <p className="mt-8 font-serif text-sm tracking-wide text-text-mid/70">
+      <p className="mt-2 font-serif md:mt-6 text-sm tracking-wide text-text-mid/70">
         {index + 1} / {total}
       </p>
     </div>
