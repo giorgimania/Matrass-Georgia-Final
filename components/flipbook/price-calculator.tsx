@@ -5,8 +5,8 @@ import { useLang } from "@/lib/i18n"
 import { CURRENCY, prices } from "@/lib/prices"
 import { cn } from "@/lib/utils"
 
-// One-person bed. The price sheets have no 180cm length, so the shortest one (190) is preselected.
-const DEFAULT_WIDTH = 90
+// Widths up to this are labelled as a one-person bed.
+const ONE_PERSON_MAX = 90
 
 export function PriceCalculator({ slug }: { slug: string }) {
   const { lang, tr } = useLang()
@@ -14,7 +14,7 @@ export function PriceCalculator({ slug }: { slug: string }) {
   const widths = [...new Set(sizes.map(([w]) => w))].sort((a, b) => a - b)
   const lengthsFor = (w: number) => sizes.filter((s) => s[0] === w).map((s) => s[1]).sort((a, b) => a - b)
 
-  const [width, setWidth] = useState(widths.includes(DEFAULT_WIDTH) ? DEFAULT_WIDTH : widths[0])
+  const [width, setWidth] = useState(widths[0])
   const [length, setLength] = useState(lengthsFor(width)[0])
   const lengths = lengthsFor(width)
   const price = prices[slug][`${width}x${length}`]
@@ -36,7 +36,7 @@ export function PriceCalculator({ slug }: { slug: string }) {
           <select className={select} value={width} onChange={(e) => changeWidth(Number(e.target.value))}>
             {widths.map((w) => (
               <option key={w} value={w}>
-                {w === DEFAULT_WIDTH ? `${w} (${tr("calc.onePerson")})` : w}
+                {w <= ONE_PERSON_MAX ? `${w} (${tr("calc.onePerson")})` : w}
               </option>
             ))}
           </select>
