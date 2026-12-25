@@ -3,7 +3,7 @@
 import { animate } from "framer-motion"
 import { useEffect, useLayoutEffect, useRef } from "react"
 
-const DURATION = 0.8
+const DURATION = 0.7
 
 // Angle (0 = flat on the right, 180 = flat on the left) of the paper at `s` (0 = spine, 1 = free edge).
 // The free edge lifts first and lands last, which is what makes the sheet bend.
@@ -21,10 +21,12 @@ function dark(s: number, t: number) {
 
 /**
  * One sheet of paper hinged on its left side, cut into vertical strips that each turn a little more
- * than the one before. "prev" is the same movement played backwards. Fills its (relative) parent.
+ * than the one before. "prev" is the same movement played backwards, and changing `dir` halfway turns
+ * the sheet around. Sheets must sit together in one <PageStack>, which sorts them by depth.
  */
 export function TurningPage({
   dir,
+  order,
   strips,
   front,
   back,
@@ -32,6 +34,8 @@ export function TurningPage({
   onDone,
 }: {
   dir: "next" | "prev"
+  /** place of the sheet in the book */
+  order: number
   strips: number
   front: React.ReactNode
   back: React.ReactNode
@@ -40,6 +44,7 @@ export function TurningPage({
   onDone: () => void
 }) {
   const root = useRef<HTMLDivElement>(null)
+  const progress = useRef(dir === "next" ? 0 : 1)
   const done = useRef(onDone)
   useEffect(() => {
     done.current = onDone
@@ -52,12 +57,14 @@ export function TurningPage({
     const shades = hinges.map((h) => h.querySelectorAll<HTMLElement>(":scope > div > [data-shade]"))
     const cast = el.querySelectorAll<HTMLElement>("[data-cast]")
 
-    const draw = (p: number) => {
-      const t = dir === "next" ? p : 1 - p
+    const draw = (t: number) => {
+      progress.current = t
       let before = 0
       hinges.forEach((hinge, i) => {
         const angle = paperAngle(i / (strips - 1), t)
-        hinge.style.transform = `rotateY(${before - angle}deg)`
+        // a hair of depth keeps sheets that lie flat on each other in book order
+        const depth = i ? "" : `translateZ(${0.3 * order * (t - 0.5)}px) `
+        hinge.style.transform = `${depth}rotateY(${before - angle}deg)`
         before = angle
         // shade runs smoothly from one side of the strip to the other, so the strips do not show
         const from = dark((i - 0.5) / (strips - 1), t)
@@ -70,10 +77,16 @@ export function TurningPage({
       cast[1].style.opacity = String(lift * t * 1.6)
     }
 
-    draw(0)
-    const run = animate(0, 1, { duration: DURATION, ease: [0.35, 0.1, 0.35, 1], onUpdate: draw, onComplete: () => done.current() })
+    const end = dir === "next" ? 1 : 0
+    draw(progress.current)
+    const run = animate(progress.current, end, {
+      duration: DURATION * Math.abs(end - progress.current),
+      ease: [0.35, 0.1, 0.5, 0.95],
+      onUpdate: draw,
+      onComplete: () => done.current(),
+    })
     return () => run.stop()
-  }, [dir, strips])
+  }, [dir, order, strips])
 
   // faces are 1px wider than their strip so no gaps show between strips
   const w = "(100% - 1px)"
@@ -106,13 +119,25 @@ export function TurningPage({
   }
 
   return (
-    <div ref={root} inert aria-hidden className="pointer-events-none absolute inset-0 z-10">
-      {/* shadow the lifted sheet throws on the pages under it */}
-      <div data-cast className="absolute inset-0 bg-gradient-to-r from-black/35 to-transparent opacity-0" />
-      <div data-cast className="absolute inset-y-0 right-full w-full bg-gradient-to-l from-black/35 to-transparent opacity-0" />
-      <div className="absolute inset-0" style={{ perspective: 2600, perspectiveOrigin: "0% 50%" }}>
-        {sheet}
-      </div>
+    <div ref={root} className="absolute inset-0 [transform-style:preserve-3d]">
+      {/* shadow the lifted sheet throws on the resting pages; kept 3px below every sheet */}
+      <div data-cast className="absolute inset-0 bg-gradient-to-r from-black/35 to-transparent opacity-0 [transform:translateZ(-3px)]" />
+      <div data-cast className="absolute inset-y-0 right-full w-full bg-gradient-to-l from-black/35 to-transparent opacity-0 [transform:translateZ(-3px)]" />
+      {sheet}
+    </div>
+  )
+}
+
+/** Holds all the sheets in the air. Fills its (relative) parent, with the spine on the left. */
+export function PageStack({ children }: { children: React.ReactNode }) {
+  return (
+    <div
+      inert
+      aria-hidden
+      className="pointer-events-none absolute inset-0 z-10 [transform-style:preserve-3d]"
+      style={{ perspective: 2600, perspectiveOrigin: "0% 50%" }}
+    >
+      {children}
     </div>
   )
 }

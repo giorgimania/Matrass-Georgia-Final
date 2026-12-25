@@ -2,47 +2,74 @@
 
 import { useReducedMotion } from "framer-motion"
 import { ChevronLeft, ChevronRight } from "lucide-react"
-import { useCallback, useEffect, useRef, useState } from "react"
+import { memo, useCallback, useEffect, useRef, useState } from "react"
 import { useLang, type Lang } from "@/lib/i18n"
 import { usePageSound } from "@/lib/use-page-sound"
 import { LeftPage, PhotoLabel, RightPage, spreads, type Spread } from "./pages"
-import { TurningPage } from "./turning-page"
+import { PageStack, TurningPage } from "./turning-page"
 import { cn } from "@/lib/utils"
+
+// a sheet in the air, between spreads `low` and `high`
+type Sheet = {
+  id: number
+  low: number
+  high: number
+  dir: "next" | "prev"
+  phone: boolean
+  /** how far a phone page was scrolled when it was turned */
+  offset: number
+}
+
+// shortcut: more sheets than this at once would stutter on weak phones; the oldest one lands early
+const MAX_SHEETS = 3
 
 export function Flipbook({ initialSpread = 0 }: { initialSpread?: number }) {
   const { lang, tr } = useLang()
   const playSound = usePageSound()
-  const [index, setIndex] = useState(initialSpread)
-  // offset: how far a phone page was scrolled when it was turned
-  const [flip, setFlip] = useState<null | { to: number; phone: boolean; offset: number }>(null)
+  // index is the spread being turned to; the sheets catch up with it
+  const [{ index, sheets }, setBook] = useState<{ index: number; sheets: Sheet[] }>({ index: initialSpread, sheets: [] })
+  const nextId = useRef(0)
   const reduceMotion = useReducedMotion()
   const mobileRef = useRef<HTMLDivElement>(null)
 
   const total = spreads.length
 
   useEffect(() => {
-    setIndex(initialSpread)
+    setBook({ index: initialSpread, sheets: [] })
   }, [initialSpread])
 
   const turnTo = useCallback(
     (to: number) => {
-      if (flip || to === index || to < 0 || to >= total) return
+      if (to === index || to < 0 || to >= total) return
       playSound()
       // a new page starts at its top; does nothing while hidden on desktop
       const top = mobileRef.current!.getBoundingClientRect().top
       mobileRef.current!.scrollIntoView({ behavior: "instant" })
       const offset = Math.min(0, top - mobileRef.current!.getBoundingClientRect().top)
-      if (reduceMotion) setIndex(to)
-      else setFlip({ to, phone: !window.matchMedia("(min-width: 768px)").matches, offset })
+      if (reduceMotion) return setBook({ index: to, sheets: [] })
+
+      const low = Math.min(index, to)
+      const high = Math.max(index, to)
+      const dir = to > index ? "next" : "prev"
+      const phone = !window.matchMedia("(min-width: 768px)").matches
+      const sheet: Sheet = { id: nextId.current++, low, high, dir, phone, offset }
+      setBook(({ sheets }) => {
+        // a jump from the list turns everything as one sheet, so it cannot share the air with others
+        if ([...sheets, sheet].some((s) => s.high - s.low > 1)) return { index: to, sheets: [sheet] }
+        // going back while that very sheet is still in the air turns it around
+        if (sheets.some((s) => s.low === low)) return { index: to, sheets: sheets.map((s) => (s.low === low ? { ...s, dir } : s)) }
+        return { index: to, sheets: [...sheets, sheet].slice(-MAX_SHEETS) }
+      })
     },
-    [flip, index, total, playSound, reduceMotion],
+    [index, total, playSound, reduceMotion],
   )
+  const land = useCallback((id: number) => setBook((b) => ({ ...b, sheets: b.sheets.filter((s) => s.id !== id) })), [])
   const goNext = useCallback(() => turnTo(index + 1), [turnTo, index])
   const goPrev = useCallback(() => turnTo(index - 1), [turnTo, index])
 
   // have the neighbouring pictures ready, so a turning page is never blank
   useEffect(() => {
-    for (const s of [spreads[index - 1], spreads[index + 1]]) {
+    for (const s of [-2, -1, 1, 2].map((n) => spreads[index + n])) {
       if (s?.type !== "product") continue
       new Image().src = s.product.image
       if (s.product.realPhoto) new Image().src = s.product.realPhoto
@@ -56,12 +83,14 @@ export function Flipbook({ initialSpread = 0 }: { initialSpread?: number }) {
       if (e.target instanceof HTMLSelectElement) return
       // Alt+Left is the browser's Back
       if (e.altKey || e.ctrlKey || e.metaKey) return
+      // a held key turns pages only as fast as they land
+      if (e.repeat && sheets.length >= MAX_SHEETS) return
       if (e.key === "ArrowRight") goNext()
       if (e.key === "ArrowLeft") goPrev()
     }
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
-  }, [goNext, goPrev])
+  }, [goNext, goPrev, sheets.length])
 
   // "Mattresses" in the menu, clicked while the catalog is already open
   useEffect(() => {
@@ -84,20 +113,17 @@ export function Flipbook({ initialSpread = 0 }: { initialSpread?: number }) {
     else goPrev()
   }
 
-  const mobileIndex = flip ? flip.to : index
-
-  // while turning, the sheet lies between the earlier and the later spread
-  const earlier = spreads[flip ? Math.min(index, flip.to) : index]
-  const later = spreads[flip ? Math.max(index, flip.to) : index]
-  const dir = flip && flip.to < index ? "prev" : "next"
-  const finishTurn = () => {
-    setIndex(flip!.to)
-    setFlip(null)
-  }
+  // the resting pages: left of the first sheet in the air, right of the last one
+  const first = sheets.reduce<Sheet | null>((a, s) => (a && a.low < s.low ? a : s), null)
+  const last = sheets.reduce<Sheet | null>((a, s) => (a && a.low > s.low ? a : s), null)
+  const leftSpread = spreads[first ? first.low : index]
+  const rightSpread = spreads[last ? last.high : index]
+  const phone = sheets.some((s) => s.phone)
+  const air = <PageStack>{sheets.map((s) => <AirSheet key={s.id} sheet={s} onLand={land} />)}</PageStack>
 
   const picker = (
     <select
-      value={mobileIndex}
+      value={index}
       onChange={(e) => turnTo(Number(e.target.value))}
       aria-label={tr("catalog.choose")}
       className={cn(
@@ -132,28 +158,19 @@ export function Flipbook({ initialSpread = 0 }: { initialSpread?: number }) {
 
         <div className="relative flex h-full w-full rounded-md bg-white shadow-[0_30px_80px_rgba(26,26,26,0.18)]">
           {/* Static left page */}
-          <div className="relative h-full w-1/2 border-r border-soft-grey/70">
-            <LeftPage spread={earlier} lang={lang} tr={tr} />
+          <div className="relative h-full w-1/2">
+            <LeftPage spread={leftSpread} lang={lang} tr={tr} />
           </div>
           {/* Static right page */}
           <div className="relative h-full w-1/2">
-            <RightPage spread={later} lang={lang} tr={tr} />
+            <RightPage spread={rightSpread} lang={lang} tr={tr} />
           </div>
 
-          {/* faint spine */}
-          <div className="pointer-events-none absolute inset-y-0 left-1/2 w-6 -translate-x-1/2 bg-gradient-to-r from-black/8 via-transparent to-black/8" />
+          {sheets.length > 0 && !phone && <div className="absolute inset-y-0 left-1/2 w-1/2">{air}</div>}
 
-          {flip && !flip.phone && (
-            <div className="absolute inset-y-0 left-1/2 w-1/2">
-              <TurningPage
-                dir={dir}
-                strips={16}
-                front={<RightPage spread={earlier} lang={lang} tr={tr} />}
-                back={<LeftPage spread={later} lang={lang} tr={tr} />}
-                onDone={finishTurn}
-              />
-            </div>
-          )}
+          {/* faint spine, above the turning sheets so it never blinks */}
+          <div className="pointer-events-none absolute inset-y-0 left-1/2 z-10 w-6 -translate-x-1/2 bg-gradient-to-r from-black/8 via-transparent to-black/8" />
+          <div className="pointer-events-none absolute inset-y-0 left-1/2 z-10 w-px -translate-x-full bg-soft-grey/70" />
         </div>
 
         {/* Nav arrows */}
@@ -179,30 +196,19 @@ export function Flipbook({ initialSpread = 0 }: { initialSpread?: number }) {
         onTouchEnd={onTouchEnd}
       >
         <div className="relative">
-          <div className={cn(flip && "overflow-clip rounded-md")}>
-            <div style={flip && dir === "prev" ? { transform: `translateY(${flip.offset}px)` } : undefined}>
-              <PhonePage spread={later} lang={lang} tr={tr} />
+          <div className={cn(phone && "overflow-clip rounded-md")}>
+            <div style={last?.dir === "prev" && last.offset ? { transform: `translateY(${last.offset}px)` } : undefined}>
+              <PhonePage spread={rightSpread} lang={lang} tr={tr} />
             </div>
           </div>
-          {flip?.phone && (
-            <div className="absolute inset-x-0 top-0 h-dvh">
-              <TurningPage
-                dir={dir}
-                strips={10}
-                front={<PhonePage spread={earlier} lang={lang} tr={tr} />}
-                frontOffset={dir === "next" ? flip.offset : 0}
-                back={<div className="h-full bg-[#fdfcfa]" />}
-                onDone={finishTurn}
-              />
-            </div>
-          )}
+          {phone && <div className="absolute inset-x-0 top-0 h-dvh">{air}</div>}
         </div>
 
         <div className="sticky bottom-0 z-10 -mx-4 mt-4 flex items-center justify-center gap-3 border-t border-soft-grey bg-off-white/95 px-4 py-1.5 backdrop-blur">
           <button
             onClick={goPrev}
             disabled={index <= 0}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-purple text-purple disabled:opacity-30"
+            className="flex h-11 w-11 shrink-0 touch-manipulation items-center justify-center rounded-full border border-purple text-purple disabled:opacity-30"
             aria-label={tr("catalog.prev")}
           >
             <ChevronLeft className="h-5 w-5" />
@@ -211,7 +217,7 @@ export function Flipbook({ initialSpread = 0 }: { initialSpread?: number }) {
           <button
             onClick={goNext}
             disabled={index >= total - 1}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-purple text-purple disabled:opacity-30"
+            className="flex h-11 w-11 shrink-0 touch-manipulation items-center justify-center rounded-full border border-purple text-purple disabled:opacity-30"
             aria-label={tr("catalog.next")}
           >
             <ChevronRight className="h-5 w-5" />
@@ -223,12 +229,29 @@ export function Flipbook({ initialSpread = 0 }: { initialSpread?: number }) {
       <div className="mt-4 hidden shrink-0 items-center gap-3 md:flex">
         {picker}
         <span className="font-serif text-sm tracking-wide text-text-mid">
-          {mobileIndex + 1} / {total}
+          {index + 1} / {total}
         </span>
       </div>
     </div>
   )
 }
+
+// memo: a sheet already in the air is not redrawn when another one is turned
+const AirSheet = memo(function AirSheet({ sheet, onLand }: { sheet: Sheet; onLand: (id: number) => void }) {
+  const { lang, tr } = useLang()
+  const { id, low, high, dir, phone, offset } = sheet
+  return (
+    <TurningPage
+      dir={dir}
+      order={low}
+      strips={phone ? 10 : 12}
+      front={phone ? <PhonePage spread={spreads[low]} lang={lang} tr={tr} /> : <RightPage spread={spreads[low]} lang={lang} tr={tr} />}
+      frontOffset={dir === "next" ? offset : 0}
+      back={phone ? <div className="h-full bg-[#fdfcfa]" /> : <LeftPage spread={spreads[high]} lang={lang} tr={tr} />}
+      onDone={() => onLand(id)}
+    />
+  )
+})
 
 function NavButton({
   side,
@@ -247,7 +270,7 @@ function NavButton({
       disabled={disabled}
       aria-label={label}
       className={cn(
-        "absolute top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-purple bg-white/90 text-purple shadow-lg outline-none backdrop-blur transition-all duration-300 hover:bg-purple hover:text-white focus-visible:ring-4 focus-visible:ring-purple/30 disabled:pointer-events-none disabled:opacity-0",
+        "absolute top-1/2 z-20 flex touch-manipulation h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-purple bg-white/90 text-purple shadow-lg outline-none backdrop-blur transition-all duration-300 hover:bg-purple hover:text-white focus-visible:ring-4 focus-visible:ring-purple/30 disabled:pointer-events-none disabled:opacity-0",
         side === "left" ? "-left-6" : "-right-6",
       )}
     >
