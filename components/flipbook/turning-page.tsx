@@ -3,7 +3,7 @@
 import { animate } from "framer-motion"
 import { useEffect, useLayoutEffect, useRef } from "react"
 
-const DURATION = 0.95
+const DURATION = 0.8
 
 // Angle (0 = flat on the right, 180 = flat on the left) of the paper at `s` (0 = spine, 1 = free edge).
 // The free edge lifts first and lands last, which is what makes the sheet bend.
