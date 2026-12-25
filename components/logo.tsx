@@ -1,4 +1,10 @@
-export function Logo({ className }: { className?: string }) {
+"use client"
+
+import { useFestive } from "@/lib/festive"
+
+/** `hat` adds a Santa hat while the New Year look is on. */
+export function Logo({ className, hat }: { className?: string; hat?: boolean }) {
+  const festive = useFestive()
   return (
     <svg
       viewBox="0 0 400 400"
@@ -37,6 +43,16 @@ export function Logo({ className }: { className?: string }) {
         <line x1="232" y1="193" x2="232" y2="243" />
         <line x1="236" y1="193" x2="236" y2="243" />
       </g>
+      {hat && festive && (
+        <g transform="rotate(-22 195 210)">
+          <path d="M252 100C250 50 215 8 175 10C140 12 115 35 108 60C128 50 140 62 138 100Z" fill="#E0263C" />
+          <g fill="none" strokeLinecap="round">
+            <path d="M130 112Q195 70 260 112" stroke="#C98BEA" strokeWidth="36" />
+            <path d="M130 112Q195 70 260 112" stroke="#fff" strokeWidth="25" />
+          </g>
+          <circle cx="108" cy="62" r="20" fill="#fff" stroke="#C98BEA" strokeWidth="6" />
+        </g>
+      )}
     </svg>
   )
 }

@@ -17,7 +17,7 @@ export function FeaturedProducts() {
 
   return (
     <section className="bg-white py-16 sm:py-20">
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="relative z-[31] mx-auto max-w-6xl px-6">
         <h2 className={cn("text-3xl font-bold text-text-dark sm:text-4xl", geFont)}>{tr("featured.title")}</h2>
         <p className={cn("mt-3 text-sm text-text-mid", lang === "ge" && "font-georgian")}>{tr("featured.note")}</p>
 

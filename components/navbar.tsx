@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
 import { Menu, X, ChevronDown } from "lucide-react"
 import { AnimatePresence, motion } from "framer-motion"
+import { FairyLights } from "./festive"
 import { Logo } from "./logo"
 import { useLang } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
@@ -72,10 +73,11 @@ export function Navbar() {
       style={{ background: "linear-gradient(to bottom, rgba(187,0,255,0.15) 0%, rgba(187,0,255,0.05) 50%, transparent 100%)" }}
     />
     <header className="sticky top-0 z-50 w-full border-b border-soft-grey bg-white/90 backdrop-blur-md shadow-[0_1px_12px_rgba(26,26,26,0.04)]">
+      <FairyLights />
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5 text-purple">
-          <Logo className="h-9 w-9" />
+          <Logo hat className="h-9 w-9" />
           <span className="font-serif text-lg font-semibold tracking-tight text-text-dark">
             Matrass Georgia
           </span>

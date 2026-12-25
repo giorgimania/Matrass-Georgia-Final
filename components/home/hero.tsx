@@ -5,6 +5,7 @@ import dynamic from "next/dynamic"
 import { motion } from "framer-motion"
 import { Component, type ReactNode } from "react"
 import { ArrowRight, MessageCircle } from "lucide-react"
+import { Greeting } from "@/components/festive"
 import { useLang } from "@/lib/i18n"
 import { WHATSAPP_URL } from "@/lib/products"
 import { cn } from "@/lib/utils"
@@ -30,15 +31,16 @@ export function Hero() {
 
   return (
     <section className="relative overflow-hidden bg-off-white">
-      <div className="mx-auto grid max-w-6xl items-center gap-8 px-6 py-16 max-md:gap-0 max-md:py-10 lg:grid-cols-2 lg:gap-4 lg:py-8">
+      <div className="relative z-[31] mx-auto grid max-w-6xl items-center gap-8 px-6 py-16 max-md:gap-0 max-md:py-10 lg:grid-cols-2 lg:gap-4 lg:py-8">
         {/* Left text */}
         <motion.div
           // no fade: starting invisible left phones with a blank page until the scripts had loaded
           initial={{ y: 24 }}
           animate={{ y: 0 }}
           transition={{ duration: 0.7, ease: "easeOut" }}
-          className="z-10 max-w-xl"
+          className="max-w-xl"
         >
+          <Greeting />
           <p className={cn("mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-purple", lang === "ge" && "font-georgian tracking-normal")}>
             {tr("hero.subtitle")}
           </p>

@@ -29,7 +29,7 @@ export default function ContactPage() {
     <>
       <Navbar />
       <main className="bg-white">
-        <div className="mx-auto grid max-w-6xl gap-12 px-6 py-14 lg:grid-cols-2 lg:gap-16 lg:py-20">
+        <div className="relative z-[31] mx-auto grid max-w-6xl gap-12 px-6 py-14 lg:grid-cols-2 lg:gap-16 lg:py-20">
           <section>
             <h1 className={cn("text-3xl font-bold text-text-dark sm:text-5xl", geSerif)}>{tr("contact.title")}</h1>
             <div className="mt-8 flex flex-col gap-4 sm:max-w-sm">

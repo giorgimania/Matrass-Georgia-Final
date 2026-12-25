@@ -1,6 +1,8 @@
 import { Analytics } from "@vercel/analytics/next"
 import type { Metadata, Viewport } from "next"
 import { Playfair_Display, Inter, Noto_Serif_Georgian, Noto_Sans_Georgian } from "next/font/google"
+import { Snow } from "@/components/festive"
+import { FestiveProvider } from "@/lib/festive"
 import { LanguageProvider } from "@/lib/i18n"
 import "./globals.css"
 
@@ -37,6 +39,10 @@ export const metadata: Metadata = {
   generator: "v0.app",
 }
 
+// The New Year look ends by itself after Georgian Old New Year. Pages are rebuilt hourly so they notice the date.
+export const revalidate = 3600
+const FESTIVE_UNTIL = new Date("2027-01-15T00:00:00+04:00")
+
 export const viewport: Viewport = {
   themeColor: "#f8f6f2",
   colorScheme: "light",
@@ -53,7 +59,12 @@ export default function RootLayout({
       className={`${playfair.variable} ${inter.variable} ${notoGeorgian.variable} ${notoSansGeorgian.variable} bg-background`}
     >
       <body className="antialiased">
-        <LanguageProvider>{children}</LanguageProvider>
+        <FestiveProvider on={new Date() < FESTIVE_UNTIL}>
+          <LanguageProvider>
+            {children}
+            <Snow />
+          </LanguageProvider>
+        </FestiveProvider>
         {process.env.NODE_ENV === "production" && <Analytics />}
       </body>
     </html>

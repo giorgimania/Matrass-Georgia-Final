@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { SnowCap } from "./festive"
 import { Logo } from "./logo"
 import { useLang } from "@/lib/i18n"
 import { PHONE, PHONE_TEL } from "@/lib/products"
@@ -18,10 +19,11 @@ export function Footer() {
   const geFont = lang === "ge" ? "font-georgian" : "font-sans"
 
   return (
-    <footer className="bg-text-dark text-white">
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-8 px-6 py-14 text-center md:flex-row md:justify-between md:text-left">
+    <footer className="relative bg-text-dark text-white">
+      <SnowCap />
+      <div className="relative z-[31] mx-auto flex max-w-6xl flex-col items-center gap-8 px-6 py-14 text-center md:flex-row md:justify-between md:text-left">
         <div className="flex items-center gap-3 text-white">
-          <Logo className="h-10 w-10" />
+          <Logo hat className="h-10 w-10" />
           <div>
             <p className="font-serif text-lg font-semibold">Matrass Georgia</p>
             <p className="font-serif text-sm text-purple">{tr("footer.premium")}</p>

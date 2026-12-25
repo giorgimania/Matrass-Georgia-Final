@@ -14,7 +14,7 @@ export function ComingSoon() {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
-        className="flex flex-col items-center text-center"
+        className="relative z-[31] flex flex-col items-center text-center"
       >
         <Logo className="mb-8 h-14 w-14 text-purple" />
         <h1

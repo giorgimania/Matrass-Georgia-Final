@@ -25,6 +25,7 @@ export const t: Dict = {
   },
 
   "hero.headline": { ge: "იდეალური ძილის ხელოვნება", en: "The Art of Perfect Sleep" },
+  "festive.greeting": { ge: "გილოცავთ ახალ წელს!", en: "Happy New Year!" },
   "hero.subtitle": { ge: "პრემიუმ ხარისხი", en: "Premium Quality" },
   "hero.body": {
     ge: "საქართველოში დამზადებული პრემიუმ მატრასები — შექმნილია იდეალური ძილისთვის.",

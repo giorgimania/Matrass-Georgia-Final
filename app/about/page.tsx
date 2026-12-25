@@ -23,7 +23,7 @@ export default function AboutPage() {
       <Navbar />
       <main className="bg-white">
         <section className="bg-off-white">
-          <div className="mx-auto grid max-w-6xl items-center gap-8 px-6 py-14 lg:grid-cols-2 lg:gap-12 lg:py-20">
+          <div className="relative z-[31] mx-auto grid max-w-6xl items-center gap-8 px-6 py-14 lg:grid-cols-2 lg:gap-12 lg:py-20">
             <div className="max-w-xl">
               <h1 className={cn("text-4xl font-bold text-text-dark sm:text-5xl", geSerif)}>{tr("about.title")}</h1>
               <p className={cn("mt-6 text-pretty text-lg leading-relaxed text-text-mid", geSans)}>
@@ -38,7 +38,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="mx-auto grid max-w-6xl gap-10 px-6 py-16 sm:grid-cols-3 sm:py-20">
+        <section className="relative z-[31] mx-auto grid max-w-6xl gap-10 px-6 py-16 sm:grid-cols-3 sm:py-20">
           {values.map((v) => (
             <div key={v.title}>
               <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-purple-light text-purple">
@@ -51,7 +51,7 @@ export default function AboutPage() {
         </section>
 
         <section className="bg-purple-light px-6 py-14 text-center">
-          <p className={cn("text-xl font-medium text-text-dark sm:text-2xl", geSerif)}>{tr("catalog.tagline")}</p>
+          <p className={cn("relative z-[31] text-xl font-medium text-text-dark sm:text-2xl", geSerif)}>{tr("catalog.tagline")}</p>
           <Link
             href="/products"
             className="mt-6 inline-flex items-center justify-center rounded-full bg-purple px-7 py-3.5 text-sm font-semibold text-white transition-transform duration-200 hover:scale-[1.03]"
