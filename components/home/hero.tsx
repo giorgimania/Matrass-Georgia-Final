@@ -31,7 +31,7 @@ export function Hero() {
 
   return (
     <section className="relative overflow-hidden bg-off-white">
-      <div className="relative z-[31] mx-auto grid max-w-6xl items-center gap-8 px-6 py-16 max-md:gap-0 max-md:py-10 lg:grid-cols-2 lg:gap-4 lg:py-8">
+      <div className="relative z-[31] mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-6 py-16 max-md:gap-0 max-md:py-10 lg:grid-cols-2 lg:gap-4 lg:py-8">
         {/* Left text */}
         <motion.div
           // no fade: starting invisible left phones with a blank page until the scripts had loaded
