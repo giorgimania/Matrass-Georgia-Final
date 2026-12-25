@@ -1,18 +1,22 @@
 "use client"
 
-import { AnimatePresence, motion } from "framer-motion"
+import { useReducedMotion } from "framer-motion"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { useCallback, useEffect, useRef, useState } from "react"
-import { useLang } from "@/lib/i18n"
+import { useLang, type Lang } from "@/lib/i18n"
 import { usePageSound } from "@/lib/use-page-sound"
-import { LeftPage, PhotoLabel, RightPage, spreads } from "./pages"
+import { LeftPage, PhotoLabel, RightPage, spreads, type Spread } from "./pages"
+import { TurningPage } from "./turning-page"
 import { cn } from "@/lib/utils"
 
 export function Flipbook({ initialSpread = 0 }: { initialSpread?: number }) {
   const { lang, tr } = useLang()
   const playSound = usePageSound()
   const [index, setIndex] = useState(initialSpread)
-  const [flip, setFlip] = useState<null | { dir: "next" | "prev"; from: number }>(null)
+  // offset: how far a phone page was scrolled when it was turned
+  const [flip, setFlip] = useState<null | { to: number; phone: boolean; offset: number }>(null)
+  const reduceMotion = useReducedMotion()
+  const mobileRef = useRef<HTMLDivElement>(null)
 
   const total = spreads.length
 
@@ -20,25 +24,30 @@ export function Flipbook({ initialSpread = 0 }: { initialSpread?: number }) {
     setIndex(initialSpread)
   }, [initialSpread])
 
-  const goNext = useCallback(() => {
-    if (flip || index >= total - 1) return
-    playSound()
-    setFlip({ dir: "next", from: index })
-    setTimeout(() => {
-      setIndex((i) => Math.min(i + 1, total - 1))
-      setFlip(null)
-    }, 600)
-  }, [flip, index, total, playSound])
+  const turnTo = useCallback(
+    (to: number) => {
+      if (flip || to === index || to < 0 || to >= total) return
+      playSound()
+      // a new page starts at its top; does nothing while hidden on desktop
+      const top = mobileRef.current!.getBoundingClientRect().top
+      mobileRef.current!.scrollIntoView({ behavior: "instant" })
+      const offset = Math.min(0, top - mobileRef.current!.getBoundingClientRect().top)
+      if (reduceMotion) setIndex(to)
+      else setFlip({ to, phone: !window.matchMedia("(min-width: 768px)").matches, offset })
+    },
+    [flip, index, total, playSound, reduceMotion],
+  )
+  const goNext = useCallback(() => turnTo(index + 1), [turnTo, index])
+  const goPrev = useCallback(() => turnTo(index - 1), [turnTo, index])
 
-  const goPrev = useCallback(() => {
-    if (flip || index <= 0) return
-    playSound()
-    setFlip({ dir: "prev", from: index })
-    setTimeout(() => {
-      setIndex((i) => Math.max(i - 1, 0))
-      setFlip(null)
-    }, 600)
-  }, [flip, index, playSound])
+  // have the neighbouring pictures ready, so a turning page is never blank
+  useEffect(() => {
+    for (const s of [spreads[index - 1], spreads[index + 1]]) {
+      if (s?.type !== "product") continue
+      new Image().src = s.product.image
+      if (s.product.realPhoto) new Image().src = s.product.realPhoto
+    }
+  }, [index])
 
   // keyboard
   useEffect(() => {
@@ -56,10 +65,10 @@ export function Flipbook({ initialSpread = 0 }: { initialSpread?: number }) {
 
   // "Mattresses" in the menu, clicked while the catalog is already open
   useEffect(() => {
-    const toCover = () => setIndex(0)
+    const toCover = () => turnTo(0)
     window.addEventListener("catalog-cover", toCover)
     return () => window.removeEventListener("catalog-cover", toCover)
-  }, [])
+  }, [turnTo])
 
   // swipe (mobile)
   const [touch, setTouch] = useState<{ x: number; y: number } | null>(null)
@@ -75,17 +84,21 @@ export function Flipbook({ initialSpread = 0 }: { initialSpread?: number }) {
     else goPrev()
   }
 
-  const cur = spreads[index]
+  const mobileIndex = flip ? flip.to : index
 
-  // phones have no turning overlay, so they show the target page right away
-  const mobileIndex = flip ? flip.from + (flip.dir === "next" ? 1 : -1) : index
-  const mobileCur = spreads[mobileIndex]
-  const mobileRef = useRef<HTMLDivElement>(null)
+  // while turning, the sheet lies between the earlier and the later spread
+  const earlier = spreads[flip ? Math.min(index, flip.to) : index]
+  const later = spreads[flip ? Math.max(index, flip.to) : index]
+  const dir = flip && flip.to < index ? "prev" : "next"
+  const finishTurn = () => {
+    setIndex(flip!.to)
+    setFlip(null)
+  }
 
   const picker = (
     <select
       value={mobileIndex}
-      onChange={(e) => !flip && setIndex(Number(e.target.value))}
+      onChange={(e) => turnTo(Number(e.target.value))}
       aria-label={tr("catalog.choose")}
       className={cn(
         "h-11 min-w-0 cursor-pointer rounded-full border border-soft-grey bg-white px-4 text-base text-text-dark outline-none transition-colors focus:border-purple focus:ring-2 focus:ring-purple/20 max-md:flex-1 md:h-9 md:text-sm",
@@ -110,84 +123,37 @@ export function Flipbook({ initialSpread = 0 }: { initialSpread?: number }) {
     <div className="flex min-h-0 flex-1 flex-col items-center">
       {/* ===== DESKTOP: two-page book ===== */}
       <div
-        className="relative hidden max-h-[620px] min-h-0 w-full max-w-[1040px] flex-1 md:block book-perspective"
+        className="relative hidden max-h-[620px] min-h-0 w-full max-w-[1040px] flex-1 md:block"
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
       >
         {/* drop shadow beneath */}
         <div className="absolute -bottom-6 left-1/2 h-10 w-[85%] -translate-x-1/2 rounded-[50%] bg-text-dark/15 blur-2xl" />
 
-        <div className="relative flex h-full w-full overflow-hidden rounded-md bg-white shadow-[0_30px_80px_rgba(26,26,26,0.18)]">
+        <div className="relative flex h-full w-full rounded-md bg-white shadow-[0_30px_80px_rgba(26,26,26,0.18)]">
           {/* Static left page */}
           <div className="relative h-full w-1/2 border-r border-soft-grey/70">
-            <LeftPage spread={cur} lang={lang} tr={tr} />
+            <LeftPage spread={earlier} lang={lang} tr={tr} />
           </div>
           {/* Static right page */}
           <div className="relative h-full w-1/2">
-            <RightPage spread={cur} lang={lang} tr={tr} />
+            <RightPage spread={later} lang={lang} tr={tr} />
           </div>
 
           {/* faint spine */}
           <div className="pointer-events-none absolute inset-y-0 left-1/2 w-6 -translate-x-1/2 bg-gradient-to-r from-black/8 via-transparent to-black/8" />
 
-          {/* ===== Flipping page overlay ===== */}
-          <AnimatePresence>
-            {flip?.dir === "next" && (
-              <motion.div
-                key="flip-next"
-                className="absolute right-0 top-0 h-full w-1/2 origin-left preserve-3d"
-                style={{ transformStyle: "preserve-3d" }}
-                initial={{ rotateY: 0 }}
-                animate={{ rotateY: -180 }}
-                exit={{ rotateY: -180 }}
-                transition={{ duration: 0.6, ease: "easeInOut" }}
-              >
-                {/* front = current right */}
-                <div className="absolute inset-0 overflow-hidden preserve-3d [backface-visibility:hidden]">
-                  <RightPage spread={spreads[flip.from]} lang={lang} tr={tr} />
-                  <FlipShade side="front" dir="next" />
-                </div>
-                {/* back = next left */}
-                <div
-                  className="absolute inset-0 overflow-hidden [backface-visibility:hidden]"
-                  style={{ transform: "rotateY(180deg)" }}
-                >
-                  {spreads[flip.from + 1] && (
-                    <LeftPage spread={spreads[flip.from + 1]} lang={lang} tr={tr} />
-                  )}
-                  <FlipShade side="back" dir="next" />
-                </div>
-              </motion.div>
-            )}
-
-            {flip?.dir === "prev" && (
-              <motion.div
-                key="flip-prev"
-                className="absolute left-0 top-0 h-full w-1/2 origin-right preserve-3d"
-                style={{ transformStyle: "preserve-3d" }}
-                initial={{ rotateY: 0 }}
-                animate={{ rotateY: 180 }}
-                exit={{ rotateY: 180 }}
-                transition={{ duration: 0.6, ease: "easeInOut" }}
-              >
-                {/* front = current left */}
-                <div className="absolute inset-0 overflow-hidden [backface-visibility:hidden]">
-                  <LeftPage spread={spreads[flip.from]} lang={lang} tr={tr} />
-                  <FlipShade side="front" dir="prev" />
-                </div>
-                {/* back = prev right */}
-                <div
-                  className="absolute inset-0 overflow-hidden [backface-visibility:hidden]"
-                  style={{ transform: "rotateY(180deg)" }}
-                >
-                  {spreads[flip.from - 1] && (
-                    <RightPage spread={spreads[flip.from - 1]} lang={lang} tr={tr} />
-                  )}
-                  <FlipShade side="back" dir="prev" />
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+          {flip && !flip.phone && (
+            <div className="absolute inset-y-0 left-1/2 w-1/2">
+              <TurningPage
+                dir={dir}
+                strips={16}
+                front={<RightPage spread={earlier} lang={lang} tr={tr} />}
+                back={<LeftPage spread={later} lang={lang} tr={tr} />}
+                onDone={finishTurn}
+              />
+            </div>
+          )}
         </div>
 
         {/* Nav arrows */}
@@ -208,55 +174,29 @@ export function Flipbook({ initialSpread = 0 }: { initialSpread?: number }) {
       {/* ===== MOBILE: single page ===== */}
       <div
         ref={mobileRef}
-        className="relative w-full max-w-sm scroll-mt-32 md:hidden book-perspective"
+        className="relative w-full max-w-sm scroll-mt-32 md:hidden"
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
       >
-        {/* a new page starts at its top; does nothing while hidden on desktop */}
-        <AnimatePresence mode="wait" initial={false} onExitComplete={() => mobileRef.current?.scrollIntoView()}>
-          <motion.div
-            key={mobileIndex}
-            initial={{ rotateY: 25, opacity: 0 }}
-            animate={{ rotateY: 0, opacity: 1 }}
-            exit={{ rotateY: -25, opacity: 0 }}
-            transition={{ duration: 0.25, ease: "easeInOut" }}
-            className={cn(
-              "relative w-full overflow-clip rounded-md bg-white shadow-[0_20px_50px_rgba(26,26,26,0.16)]",
-              mobileCur.type !== "product" && "flex h-[calc(100dvh-210px)] min-h-[400px] flex-col",
-            )}
-          >
-            {mobileCur.type === "product" && (
-              <img
-                src={mobileCur.product.image}
-                alt={lang === "ge" ? mobileCur.product.nameGe : mobileCur.product.nameEn}
-                className="aspect-[4/3] w-full bg-off-white object-contain"
+        <div className="relative">
+          <div className={cn(flip && "overflow-clip rounded-md")}>
+            <div style={flip && dir === "prev" ? { transform: `translateY(${flip.offset}px)` } : undefined}>
+              <PhonePage spread={later} lang={lang} tr={tr} />
+            </div>
+          </div>
+          {flip?.phone && (
+            <div className="absolute inset-x-0 top-0 h-dvh">
+              <TurningPage
+                dir={dir}
+                strips={10}
+                front={<PhonePage spread={earlier} lang={lang} tr={tr} />}
+                frontOffset={dir === "next" ? flip.offset : 0}
+                back={<div className="h-full bg-[#fdfcfa]" />}
+                onDone={finishTurn}
               />
-            )}
-            {mobileCur.type === "product" && mobileCur.product.genericPhoto && (
-              <PhotoLabel>{tr("catalog.photoSoon")}</PhotoLabel>
-            )}
-            {mobileCur.type === "product" && mobileCur.product.realPhoto && (
-              <a href="#real-photo" className="absolute right-0 top-0 flex min-h-11 items-center px-3">
-                <span className="rounded-full bg-white px-3 py-1 text-xs text-text-dark shadow-sm">
-                  {tr("catalog.studio")} · <span className="font-semibold text-purple">{tr("catalog.realPhoto")} ↓</span>
-                </span>
-              </a>
-            )}
-            <LeftPage spread={mobileCur} lang={lang} tr={tr} />
-            {mobileCur.type === "product" && mobileCur.product.realPhoto && (
-              <div id="real-photo" className="relative scroll-mt-20">
-                <img
-                  src={mobileCur.product.realPhoto}
-                  alt={`${lang === "ge" ? mobileCur.product.nameGe : mobileCur.product.nameEn}, ${tr("catalog.realPhoto")}`}
-                  loading="lazy"
-                  className="w-full bg-off-white"
-                />
-                <PhotoLabel className="bottom-3 right-3">{tr("catalog.realPhoto")}</PhotoLabel>
-              </div>
-            )}
-            {mobileCur.type === "cover" && <RightPage spread={mobileCur} lang={lang} tr={tr} />}
-          </motion.div>
-        </AnimatePresence>
+            </div>
+          )}
+        </div>
 
         <div className="sticky bottom-0 z-10 -mx-4 mt-4 flex items-center justify-center gap-3 border-t border-soft-grey bg-off-white/95 px-4 py-1.5 backdrop-blur">
           <button
@@ -316,15 +256,34 @@ function NavButton({
   )
 }
 
-// gradient shadow that sweeps across the turning page
-function FlipShade({ side, dir }: { side: "front" | "back"; dir: "next" | "prev" }) {
-  const gradient =
-    dir === "next"
-      ? side === "front"
-        ? "bg-gradient-to-l from-black/20 to-transparent"
-        : "bg-gradient-to-r from-black/25 to-transparent"
-      : side === "front"
-        ? "bg-gradient-to-r from-black/20 to-transparent"
-        : "bg-gradient-to-l from-black/25 to-transparent"
-  return <div className={cn("pointer-events-none absolute inset-0", gradient)} aria-hidden />
+// phones show one page per spread, as tall as its content
+function PhonePage({ spread, lang, tr }: { spread: Spread; lang: Lang; tr: (k: string) => string }) {
+  const product = spread.type === "product" ? spread.product : null
+  const name = product && (lang === "ge" ? product.nameGe : product.nameEn)
+  return (
+    <div
+      className={cn(
+        "relative w-full overflow-clip rounded-md bg-white shadow-[0_20px_50px_rgba(26,26,26,0.16)]",
+        !product && "flex h-[calc(100dvh-210px)] min-h-[400px] flex-col",
+      )}
+    >
+      {product && <img src={product.image} alt={name!} decoding="sync" className="aspect-[4/3] w-full bg-off-white object-contain" />}
+      {product?.genericPhoto && <PhotoLabel>{tr("catalog.photoSoon")}</PhotoLabel>}
+      {product?.realPhoto && (
+        <a href="#real-photo" className="absolute right-0 top-0 flex min-h-11 items-center px-3">
+          <span className="rounded-full bg-white px-3 py-1 text-xs text-text-dark shadow-sm">
+            {tr("catalog.studio")} · <span className="font-semibold text-purple">{tr("catalog.realPhoto")} ↓</span>
+          </span>
+        </a>
+      )}
+      <LeftPage spread={spread} lang={lang} tr={tr} />
+      {product?.realPhoto && (
+        <div id="real-photo" className="relative scroll-mt-20">
+          <img src={product.realPhoto} alt={`${name}, ${tr("catalog.realPhoto")}`} decoding="sync" className="w-full bg-off-white" />
+          <PhotoLabel className="bottom-3 right-3">{tr("catalog.realPhoto")}</PhotoLabel>
+        </div>
+      )}
+      {spread.type === "cover" && <RightPage spread={spread} lang={lang} tr={tr} />}
+    </div>
+  )
 }

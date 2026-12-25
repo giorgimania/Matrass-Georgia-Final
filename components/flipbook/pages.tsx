@@ -168,10 +168,10 @@ export function ProductRight({
   return (
     // same off-white as the photos, so they melt into the page
     <PageShell side="right" className={cn("relative items-center justify-center bg-off-white", product.realPhoto && "gap-4 p-6")}>
-      <img src={product.image} alt={name} className={cn("min-h-0 w-full object-contain", product.realPhoto && "flex-[3]")} />
+      <img src={product.image} alt={name} decoding="sync" className={cn("min-h-0 w-full object-contain", product.realPhoto && "flex-[3]")} />
       {product.realPhoto && (
         <div className="relative flex min-h-0 max-w-full flex-[2]">
-          <img src={product.realPhoto} alt={`${name}, ${tr("catalog.realPhoto")}`} className="max-h-full max-w-full rounded-xl object-contain" />
+          <img src={product.realPhoto} alt={`${name}, ${tr("catalog.realPhoto")}`} decoding="sync" className="max-h-full max-w-full rounded-xl object-contain" />
           <PhotoLabel className="bottom-2 right-2">{tr("catalog.realPhoto")}</PhotoLabel>
         </div>
       )}
@@ -231,8 +231,8 @@ export function LeftPage({ spread, lang, tr }: { spread: Spread; lang: Lang; tr:
 
 export function RightPage({ spread, lang, tr }: { spread: Spread; lang: Lang; tr: Tr }) {
   if (spread.type === "cover") return <CoverRight lang={lang} tr={tr} />
-  if (spread.type === "back") return <div className="h-full w-full bg-purple" aria-hidden />
-  return <ProductRight product={spread.product} pageNum={spread.index * 2 + 3} lang={lang} tr={tr} />
+  if (spread.type === "back") return <div className="h-full w-full rounded-r-md bg-purple" aria-hidden />
+  return <ProductRight key={spread.product.slug} product={spread.product} pageNum={spread.index * 2 + 3} lang={lang} tr={tr} />
 }
 
 export function slugToSpreadIndex(slug: string): number {

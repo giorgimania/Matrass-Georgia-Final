@@ -80,15 +80,6 @@
     color: var(--color-purple);
   }
 }
-
-/* Flipbook 3D helpers */
-.book-perspective {
-  perspective: 2200px;
-}
-.preserve-3d {
-  transform-style: preserve-3d;
-  backface-visibility: hidden;
-}
 .hide-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;

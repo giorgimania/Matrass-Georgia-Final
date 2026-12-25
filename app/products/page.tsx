@@ -18,7 +18,7 @@ function CatalogInner() {
 
   return (
     // fills the screen below the 65px navbar without page scrolling (very short screens still scroll); phones scroll normally
-    <main className="min-h-[calc(100dvh-65px)] bg-off-white md:h-[calc(100dvh-65px)] md:min-h-[480px] md:overflow-hidden">
+    <main className="min-h-[calc(100dvh-65px)] bg-off-white max-md:overflow-x-clip md:h-[calc(100dvh-65px)] md:min-h-[480px] md:overflow-hidden">
       <div className="mx-auto flex max-w-6xl flex-col px-4 pt-3 md:h-full md:px-10 md:pb-5 md:pt-6">
         {/* Header bar above the book */}
         <div className="mb-3 flex shrink-0 items-center justify-between md:mb-4">
