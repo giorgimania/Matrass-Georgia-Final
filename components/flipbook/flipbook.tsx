@@ -221,7 +221,7 @@ export function Flipbook({ initialSpread = 0 }: { initialSpread?: number }) {
             exit={{ rotateY: -25, opacity: 0 }}
             transition={{ duration: 0.25, ease: "easeInOut" }}
             className={cn(
-              "relative w-full overflow-hidden rounded-md bg-white shadow-[0_20px_50px_rgba(26,26,26,0.16)]",
+              "relative w-full overflow-clip rounded-md bg-white shadow-[0_20px_50px_rgba(26,26,26,0.16)]",
               mobileCur.type !== "product" && "flex h-[calc(100dvh-210px)] min-h-[400px] flex-col",
             )}
           >
@@ -235,14 +235,21 @@ export function Flipbook({ initialSpread = 0 }: { initialSpread?: number }) {
             {mobileCur.type === "product" && mobileCur.product.genericPhoto && (
               <PhotoLabel>{tr("catalog.photoSoon")}</PhotoLabel>
             )}
+            {mobileCur.type === "product" && mobileCur.product.realPhoto && (
+              <a href="#real-photo" className="absolute right-0 top-0 flex min-h-11 items-center px-3">
+                <span className="rounded-full bg-white px-3 py-1 text-xs text-text-dark shadow-sm">
+                  {tr("catalog.studio")} · <span className="font-semibold text-purple">{tr("catalog.realPhoto")} ↓</span>
+                </span>
+              </a>
+            )}
             <LeftPage spread={mobileCur} lang={lang} tr={tr} />
             {mobileCur.type === "product" && mobileCur.product.realPhoto && (
-              <div className="relative">
+              <div id="real-photo" className="relative scroll-mt-20">
                 <img
                   src={mobileCur.product.realPhoto}
                   alt={`${lang === "ge" ? mobileCur.product.nameGe : mobileCur.product.nameEn}, ${tr("catalog.realPhoto")}`}
                   loading="lazy"
-                  className="aspect-[4/3] w-full bg-off-white object-contain"
+                  className="w-full bg-off-white"
                 />
                 <PhotoLabel className="bottom-3 right-3">{tr("catalog.realPhoto")}</PhotoLabel>
               </div>

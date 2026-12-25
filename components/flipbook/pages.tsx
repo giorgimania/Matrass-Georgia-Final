@@ -24,7 +24,7 @@ export function PageShell({
   return (
     <div
       className={cn(
-        "flex h-full w-full flex-col overflow-hidden",
+        "flex h-full w-full flex-col max-md:overflow-clip md:overflow-hidden",
         side === "left" ? "rounded-l-md" : "rounded-r-md",
         className,
       )}
@@ -83,10 +83,10 @@ export function ProductLeft({
       </div>
 
       <h3 className={cn("text-2xl font-bold leading-tight text-text-dark md:mt-2", lang === "ge" ? "font-georgian" : "font-serif")}>
-        {product.nameGe}
+        {name}
       </h3>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <p className="font-serif text-base italic text-text-mid">{product.nameEn}</p>
+        <p className="font-serif text-base italic text-text-mid">{lang === "ge" ? product.nameEn : product.nameGe}</p>
         <span className="rounded-full bg-purple-light px-3 py-0.5 text-xs font-medium text-text-dark">
           {lang === "ge" ? product.categoryGe : product.category}
         </span>
@@ -134,7 +134,8 @@ export function ProductLeft({
         </p>
       )}
 
-      <div className="mt-auto flex shrink-0 items-center gap-3 pt-4 text-sm font-semibold">
+      {/* on phones the buttons stay in view just above the bottom bar */}
+      <div className="mt-auto flex shrink-0 items-center gap-3 pt-4 text-sm font-semibold max-md:sticky max-md:bottom-[57px] max-md:z-[5] max-md:bg-[#fdfcfa] max-md:pb-2">
         <a
           href={whatsappFor(choice ? `${name}, ${choice}` : name)}
           target="_blank"
@@ -170,20 +171,21 @@ export function ProductRight({
       <img src={product.image} alt={name} className={cn("min-h-0 w-full object-contain", product.realPhoto && "flex-[3]")} />
       {product.realPhoto && (
         <div className="relative flex min-h-0 max-w-full flex-[2]">
-          <img src={product.realPhoto} alt={`${name}, ${tr("catalog.realPhoto")}`} className="aspect-[4/3] h-full rounded-xl object-contain" />
+          <img src={product.realPhoto} alt={`${name}, ${tr("catalog.realPhoto")}`} className="max-h-full max-w-full rounded-xl object-contain" />
           <PhotoLabel className="bottom-2 right-2">{tr("catalog.realPhoto")}</PhotoLabel>
         </div>
       )}
       {product.genericPhoto && <PhotoLabel>{tr("catalog.photoSoon")}</PhotoLabel>}
+      {product.realPhoto && <PhotoLabel>{tr("catalog.studio")}</PhotoLabel>}
       <span className="absolute bottom-5 right-6 font-serif text-xs text-text-mid">{pageNum}</span>
     </PageShell>
   )
 }
 
 // Says what a picture is: a real photo, or a stand-in until there is one. Needs a relative parent.
-export function PhotoLabel({ children, className = "left-3 top-3" }: { children: React.ReactNode; className?: string }) {
+export function PhotoLabel({ children, className = "right-4 top-4" }: { children: React.ReactNode; className?: string }) {
   return (
-    <span className={cn("absolute rounded-full bg-white/90 px-3 py-1 text-xs text-text-mid", className)}>
+    <span className={cn("absolute rounded-full bg-white px-3 py-1 text-xs text-text-dark shadow-sm", className)}>
       {children}
     </span>
   )

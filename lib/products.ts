@@ -228,7 +228,7 @@ const genericPhotos = ["bio-eco", "comfort", "smarti", "softmore", "bravo"]
 // The real photo, shown under the floating picture so customers also see the actual mattress.
 const realPhotoMap: Record<string, string> = {
   "bio-memory-orthopedic": "/products/bio-memory-orthopedic.webp",
-  "eco-tobra": "/products/eco-tobra-2.webp",
+  "eco-tobra": "/products/eco-tobra.webp",
   elegance: "/products/elegance.webp",
   "memory-therapy-anatomic": "/products/memory-therapy-anatomic.webp",
   planeta: "/products/planeta.webp",

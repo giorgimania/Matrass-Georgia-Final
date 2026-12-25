@@ -63,7 +63,7 @@ export function PriceCalculator({ slug, onChoice }: { slug: string; onChoice: (c
             <span className="font-sans text-3xl font-bold text-purple">
               {price} {CURRENCY}
             </span>
-            <span className="text-[11px] text-text-mid">{tr("calc.retail")}</span>
+            <span className="text-xs text-text-mid">{tr("calc.retail")}</span>
           </>
         ) : (
           <span className="text-sm font-semibold text-purple">{tr("calc.contact")}</span>

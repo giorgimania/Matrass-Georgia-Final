@@ -19,6 +19,7 @@ export function FeaturedProducts() {
     <section className="bg-white py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-6">
         <h2 className={cn("text-3xl font-bold text-text-dark sm:text-4xl", geFont)}>{tr("featured.title")}</h2>
+        <p className={cn("mt-3 text-sm text-text-mid", lang === "ge" && "font-georgian")}>{tr("featured.note")}</p>
 
         {/* phones swipe a row; larger screens show every card */}
         <div className="-mx-6 mt-8 flex snap-x scroll-px-6 gap-5 overflow-x-auto px-6 py-1 hide-scrollbar sm:mx-0 sm:mt-10 sm:grid sm:grid-cols-2 sm:gap-x-8 sm:gap-y-12 sm:overflow-visible sm:px-0 lg:grid-cols-3">

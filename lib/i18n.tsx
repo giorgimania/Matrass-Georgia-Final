@@ -51,6 +51,10 @@ export const t: Dict = {
   },
 
   "featured.title": { ge: "ჩვენი მატრასები", en: "Our Mattresses" },
+  "featured.note": {
+    ge: "სურათები ვიზუალიზაციაა. რეალური ფოტოები ნახეთ კატალოგში.",
+    en: "Pictures are visualisations. See the real photos in the catalog.",
+  },
   "featured.open": { ge: "კატალოგში გახსნა", en: "Open in Catalog" },
 
   "stats.products": { ge: "პროდუქტი", en: "Products" },
@@ -62,10 +66,11 @@ export const t: Dict = {
   "catalog.back": { ge: "მთავარზე დაბრუნება", en: "Back to Home" },
   "catalog.collection": { ge: "კოლექცია 2026", en: "Collection 2026" },
   "catalog.tagline": { ge: "შექმნილია იდეალური ძილისთვის", en: "Crafted for perfect sleep" },
-  "catalog.photoSoon": { ge: "რეალური ფოტო მალე", en: "Real photo coming soon" },
+  "catalog.photoSoon": { ge: "სანიმუშო სურათი, რეალური ფოტო მალე", en: "Sample picture, real photo coming soon" },
   "catalog.prev": { ge: "წინა გვერდი", en: "Previous page" },
   "catalog.next": { ge: "შემდეგი გვერდი", en: "Next page" },
   "catalog.choose": { ge: "აირჩიეთ მატრასი", en: "Choose a mattress" },
+  "catalog.studio": { ge: "ვიზუალიზაცია", en: "Visualisation" },
   "catalog.realPhoto": { ge: "რეალური ფოტო", en: "Real photo" },
   "catalog.size": { ge: "ზომა (სმ)", en: "Size (cm)" },
   "catalog.price": { ge: "ფასი (₾)", en: "Price (₾)" },
