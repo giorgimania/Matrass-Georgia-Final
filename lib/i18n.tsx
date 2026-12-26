@@ -84,6 +84,14 @@ export const t: Dict = {
   "calc.onePerson": { ge: "1 ადამიანი", en: "1 person" },
   "calc.retail": { ge: "საცალო ფასი", en: "Retail price" },
   "calc.contact": { ge: "ამ ზომაზე დაგვიკავშირდით", en: "Contact us for this size" },
+  "catalog.warranty": {
+    ge: "გარანტია 2 წელი, რესურსი 10 წელი (სწორი მოვლის შემთხვევაში).",
+    en: "2-year warranty, 10-year expected life (with proper care).",
+  },
+  "catalog.customSize": {
+    ge: "არასტანდარტულ ზომაზე ითვლება მომდევნო დიდი ზომის ფასი: მაგალითად, 135x200 = 140x200-ის ფასი.",
+    en: "A custom size costs the same as the next size up: for example, 135x200 = the 140x200 price.",
+  },
 
   "about.title": { ge: "ჩვენ შესახებ", en: "About Us" },
   "about.body": {

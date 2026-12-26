@@ -134,6 +134,10 @@ export function ProductLeft({
         </p>
       )}
 
+      <p className={cn("mt-2 shrink-0 text-xs leading-snug text-text-mid", lang === "ge" && "font-georgian")}>
+        {tr("catalog.warranty")} {tr("catalog.customSize")}
+      </p>
+
       {/* on phones the buttons stay in view just above the bottom bar */}
       <div className="mt-auto flex shrink-0 items-center gap-3 pt-4 text-sm font-semibold max-md:sticky max-md:bottom-[57px] max-md:z-[5] max-md:bg-[#fdfcfa] max-md:pb-2">
         <a
