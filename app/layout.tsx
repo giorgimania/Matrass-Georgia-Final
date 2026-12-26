@@ -4,6 +4,8 @@ import { Playfair_Display, Inter, Noto_Serif_Georgian, Noto_Sans_Georgian } from
 import { Snow } from "@/components/festive"
 import { FestiveProvider } from "@/lib/festive"
 import { LanguageProvider } from "@/lib/i18n"
+import { PricesProvider } from "@/lib/prices-context"
+import { getPrices } from "@/lib/prices-store"
 import "./globals.css"
 
 const playfair = Playfair_Display({
@@ -48,7 +50,7 @@ export const viewport: Viewport = {
   colorScheme: "light",
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
@@ -61,7 +63,7 @@ export default function RootLayout({
       <body className="antialiased">
         <FestiveProvider on={new Date() < FESTIVE_UNTIL}>
           <LanguageProvider>
-            {children}
+            <PricesProvider prices={await getPrices()}>{children}</PricesProvider>
             <Snow />
           </LanguageProvider>
         </FestiveProvider>

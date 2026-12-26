@@ -1,8 +1,12 @@
-// Retail prices from Spartak's price sheets: "WIDTHxLENGTH" in cm -> lari.
-// Keys are the slugs in lib/products.ts. Do not change a number without Spartak.
 export const CURRENCY = "₾"
 
-export const prices: Record<string, Record<string, number>> = {
+/** "WIDTHxLENGTH" in cm -> lari, or just "WIDTH" where the length is not known. */
+export type PriceTable = Record<string, number>
+export type Prices = Record<string, PriceTable>
+
+// Starting prices from Spartak's price sheets, by slug in lib/products.ts. Once prices are saved on /admin the site
+// uses those (lib/prices-store.ts), and changing a number here does nothing. Do not change a number without Spartak.
+export const startPrices: Prices = {
   planeta: {
     "90x200": 380, "90x190": 378,
     "100x200": 403, "100x190": 399,
@@ -119,4 +123,53 @@ export const prices: Record<string, Record<string, number>> = {
     "190x200": 335, "190x190": 328,
     "200x200": 342,
   },
+  // Only known by width so far.
+  elegance: { "80": 550, "100": 620, "120": 700, "140": 800, "150": 850, "160": 900, "180": 950, "200": 1000 },
+  "memory-therapy-anatomic": { "80": 410, "100": 460, "120": 530, "140": 600, "150": 620, "160": 650, "180": 700, "200": 730 },
+  prestige: { "80": 410, "100": 460, "120": 530, "140": 600, "150": 620, "160": 650, "180": 700, "200": 730 },
+  softmore: { "80": 410, "100": 460, "120": 520, "140": 580, "150": 610, "160": 640, "180": 670, "200": 700 },
+  "ultra-bag": { "80": 410, "100": 460, "120": 530, "140": 600, "150": 620, "160": 650, "180": 700, "200": 730 },
+  bravo: { "80": 410, "100": 460, "120": 530, "140": 600, "150": 620, "160": 650, "180": 700, "200": 730 },
+}
+
+export const WIDTHS = [80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200]
+export const LENGTHS = [190, 200]
+export const MAX_PRICE = 99999
+
+/** What customers see: prices by width and length if there are any, otherwise the ones by width alone. */
+export function shownPrices(table: PriceTable) {
+  const all = Object.entries(table)
+  const full = all.filter(([key]) => key.includes("x"))
+  return full.length ? { byLength: true, entries: full } : { byLength: false, entries: all }
+}
+
+export function priceRange(table: PriceTable) {
+  const all = shownPrices(table).entries.map(([, price]) => price)
+  const [min, max] = [Math.min(...all), Math.max(...all)]
+  return `${min === max ? min : `${min}–${max}`} ${CURRENCY}`
+}
+
+/** Widths that would vanish from the site: priced by width alone while the mattress already has prices by length. */
+export function missingLengths(table: PriceTable) {
+  const { byLength, entries } = shownPrices(table)
+  if (!byLength) return []
+  const done = new Set(entries.map(([key]) => key.split("x")[0]))
+  return Object.keys(table).filter((key) => !key.includes("x") && !done.has(key))
+}
+
+const KEYS = new Set(WIDTHS.flatMap((w) => [`${w}`, ...LENGTHS.map((l) => `${w}x${l}`)]))
+
+/** Checks prices sent to the server. Null if anything at all is wrong, so nothing half-right is ever saved. */
+export function checkPrices(input: unknown): Prices | null {
+  if (typeof input !== "object" || !input) return null
+  const out: Prices = {}
+  for (const [slug, table] of Object.entries(input)) {
+    if (!Object.hasOwn(startPrices, slug) || typeof table !== "object" || !table) return null
+    const cells = Object.entries(table)
+    const ok = ([key, price]: [string, unknown]) =>
+      KEYS.has(key) && Number.isInteger(price) && (price as number) > 0 && (price as number) <= MAX_PRICE
+    if (!cells.length || !cells.every(ok)) return null
+    out[slug] = table as PriceTable
+  }
+  return out
 }

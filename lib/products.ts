@@ -1,5 +1,3 @@
-import { CURRENCY, prices } from "./prices"
-
 export type Category = "Mattresses" | "Bio Mattresses" | "Orthopedic" | "Premium" | "Toppers" | "Pillows"
 
 export interface Product {
@@ -11,10 +9,8 @@ export interface Product {
   image: string
   realPhoto?: string
   genericPhoto?: boolean
-  priceRange: string
   descEn: string
   descGe: string
-  sizes: { size: number; price: number }[]
   fixedPrice?: number
   contactForPrice?: boolean
   onSale?: boolean
@@ -32,11 +28,8 @@ const cat = (c: Category): string => {
   return map[c]
 }
 
-const s = (arr: [number, number][]) => arr.map(([size, price]) => ({ size, price }))
-
-// Products listed in lib/prices.ts take their prices from there; only the others carry their own.
-const rawProducts: (Omit<Product, "image" | "realPhoto" | "genericPhoto" | "priceRange" | "sizes"> &
-  Partial<Pick<Product, "priceRange" | "sizes">>)[] = [
+// Prices are not here: see lib/prices.ts
+const rawProducts: Omit<Product, "image" | "realPhoto" | "genericPhoto">[] = [
   {
     slug: "bio-eco",
     nameGe: "ბიო ეკო",
@@ -76,14 +69,10 @@ const rawProducts: (Omit<Product, "image" | "realPhoto" | "genericPhoto" | "pric
     nameEn: "Elegance",
     category: "Premium",
     categoryGe: cat("Premium"),
-    priceRange: "550–1000 ₾",
     descEn:
       "Premium orthopedic pocket spring mattress. Side foam belt: 8cm / 24 DNS. Batting: 2cm / 3000g/m² both sides. Comfort layer in separate topper: 4cm / 60 DNS granular foam + 2cm / 28 DNS Turkish Soft foam. Side fabric: velvet. Top and bottom fabric: 400g/m², anti-allergenic, anti-bacterial, quilted with synthetic fiber, foam padding and batting. Firm orthopedic. Thickness: 30cm. Premium quality.",
     descGe:
       "პრემიუმ ორთოპედიული მატრასი შეფუთული ზამბარებით. გვერდითა ღრუბელი — 8სმ სისქის, 24 DNS. ნაბადი (ქეჩა) — 2სმ სისქის, 3000გრ/მ², ორივე მხარეს. გამოყოფილ ლეიბში: 4სმ 60 DNS გრანულის ღრუბელი + 2სმ 28 DNS სოფტის ღრუბელი. გვერდითა ქსოვილი ბარხატი. ზედა და ქვედა ქსოვილი 400გრ/მ², ანტიალერგიული, ანტიბაქტერიული, მოქსოვილია სინთიფონთან, თელასთან და ღრუბელთან ერთად. მკვრივი ორთოპედიული. სისქე 30სმ. პრემიუმ ხარისხი.",
-    sizes: s([
-      [80, 550], [100, 620], [120, 700], [140, 800], [150, 850], [160, 900], [180, 950], [200, 1000],
-    ]),
   },
   {
     slug: "comfort",
@@ -102,14 +91,10 @@ const rawProducts: (Omit<Product, "image" | "realPhoto" | "genericPhoto" | "pric
     nameEn: "Memory Therapy Anatomic",
     category: "Orthopedic",
     categoryGe: cat("Orthopedic"),
-    priceRange: "410–730 ₾",
     descEn:
       "Soft, plush, anatomic pocket spring mattress. Side foam belt: 8cm / 24 DNS. Batting: 2cm / 3000g/m². Comfort layer in separate topper: 10cm / 50 DNS memory foam — body-contouring, provides anatomic spinal support. Surface fabric: 450g/m², cotton-blend, quilted with batting, foam and synthetic fiber. Soft and anatomic.",
     descGe:
       "რბილი, ფაფუკი, ანატომიური მატრასი შეფუთული ზამბარებით. გვერდითა ღრუბელი — 8სმ, 24 DNS. ნაბადი (ქეჩა) — 2სმ სისქის, 3000გრ/მ². გამოყოფილ ლეიბში: 10სმ მემორი ფოუმი (ქაფი), 50 DNS — ინარჩუნებს სხეულის ფორმას და ანატომიურად უმხარდაჭერებს ხერხემალს. ქსოვილი 450გრ/მ², ბამბის შემცველობის, მოქსოვილია თელასთან, სინთიფონთან და ღრუბელთან ერთად.",
-    sizes: s([
-      [80, 410], [100, 460], [120, 530], [140, 600], [150, 620], [160, 650], [180, 700], [200, 730],
-    ]),
   },
   {
     slug: "planeta",
@@ -128,14 +113,10 @@ const rawProducts: (Omit<Product, "image" | "realPhoto" | "genericPhoto" | "pric
     nameEn: "Prestige",
     category: "Mattresses",
     categoryGe: cat("Mattresses"),
-    priceRange: "410–730 ₾",
     descEn:
       "Firm orthopedic Bonnell spring mattress. Side foam belt: 5.5cm / 18 DNS. Batting: 1000g/m² — 2 layers on top, 2 layers on bottom (4 layers total, very firm). Comfort foam: 1.5cm / 22 DNS on each side. Synthetic fabric. Thickness: 22cm.",
     descGe:
       "მკვრივი ორთოპედიული მატრასი ბონელის გადაბმული ზამბარებით. გვერდითა ღრუბელი — 5.5სმ, 18 DNS. ნაბადი (ქეჩა) — 1000გრ/მ²: ზედა მხარეს 2 ფენა, ქვედა მხარეს 2 ფენა, ჯამში 4 მკვრივი ფენა. დარბილება — 1.5სმ 22 DNS ღრუბელი ერთ მხარეს, 1.5სმ მეორე მხარეს. ქსოვილი სინთეტიკა. სისქე 22სმ.",
-    sizes: s([
-      [80, 410], [100, 460], [120, 530], [140, 600], [150, 620], [160, 650], [180, 700], [200, 730],
-    ]),
   },
   {
     slug: "smarti",
@@ -154,13 +135,9 @@ const rawProducts: (Omit<Product, "image" | "realPhoto" | "genericPhoto" | "pric
     nameEn: "Softmore",
     category: "Mattresses",
     categoryGe: cat("Mattresses"),
-    priceRange: "410–700 ₾",
     descEn: "Our most popular model on sale. Exceptionally soft feel with durable spring core.",
     descGe: "ჩვენი ყველაზე პოპულარული მოდელი ფასდაკლებით.",
     onSale: true,
-    sizes: s([
-      [80, 410], [100, 460], [120, 520], [140, 580], [150, 610], [160, 640], [180, 670], [200, 700],
-    ]),
   },
   {
     slug: "ultra-bag",
@@ -168,14 +145,10 @@ const rawProducts: (Omit<Product, "image" | "realPhoto" | "genericPhoto" | "pric
     nameEn: "Ultra Bag",
     category: "Mattresses",
     categoryGe: cat("Mattresses"),
-    priceRange: "410–730 ₾",
     descEn:
       "Orthopedic pocket spring mattress. Side foam belt: 8cm / 24 DNS. Batting: 2cm / 3000g/m². Comfort topper layer: 4cm / 60 DNS granular foam + 2cm / 28 DNS soft foam. Side fabric: velvet. Surface fabric: 450g/m², anti-allergenic, anti-bacterial, quilted with batting, foam and synthetic fiber. Medium-firm orthopedic. Rolled and vacuum-packed for easy delivery — expands to full size within hours.",
     descGe:
       "ორთოპედიული მატრასი შეფუთული ზამბარებით. გვერდითა ღრუბელი — 8სმ სისქის, 24 DNS. ნაბადი (ქეჩა) — 2სმ სისქის, 3000გრ/მ². გამოყოფილ ლეიბში: 4სმ 60 DNS გრანულის ღრუბელი + 2სმ 28 DNS სოფტის დარბილება. გვერდითა ქსოვილი ბარხატი. ქსოვილი 450გრ/მ², ანტიალერგიული, ანტიბაქტერიული, მოქსოვილია თელასთან, სინთიფონთან და ღრუბელთან ერთად. საშუალოდ მკვრივი ორთოპედიული. გახვეული და ვაკუუმირებული — მარტივი მიწოდებისთვის.",
-    sizes: s([
-      [80, 410], [100, 460], [120, 530], [140, 600], [150, 620], [160, 650], [180, 700], [200, 730],
-    ]),
   },
   {
     slug: "focus",
@@ -192,14 +165,10 @@ const rawProducts: (Omit<Product, "image" | "realPhoto" | "genericPhoto" | "pric
     nameEn: "Bravo",
     category: "Mattresses",
     categoryGe: cat("Mattresses"),
-    priceRange: "410–730 ₾",
     descEn:
       "Entry-level Bonnell spring mattress. Batting: 1000g/m² on each side. Simple fabric with 0.5mm foam lining. Thickness: 17cm. Budget-friendly option.",
     descGe:
       "საბაზისო მატრასი ბონელის გადაბმული ზამბარებით. ნაბადი (ქეჩა) — 1000გრ/მ², ორივე მხარეს. ქსოვილი უბრალო, 0.5მმ ღრუბელთან ერთად. სისქე 17სმ. საწყისი დონის მატრასი.",
-    sizes: s([
-      [80, 410], [100, 460], [120, 530], [140, 600], [150, 620], [160, 650], [180, 700], [200, 730],
-    ]),
   },
 ]
 
@@ -237,15 +206,8 @@ const realPhotoMap: Record<string, string> = {
   focus: "/products/focus.webp",
 }
 
-const rangeFor = (slug: string) => {
-  const all = Object.values(prices[slug])
-  return `${Math.min(...all)}–${Math.max(...all)} ${CURRENCY}`
-}
-
 export const products: Product[] = rawProducts.map((p) => ({
   ...p,
-  priceRange: p.priceRange ?? rangeFor(p.slug),
-  sizes: p.sizes ?? [],
   image: imageMap[p.slug] ?? "/products/classic-mattress.webp",
   realPhoto: realPhotoMap[p.slug],
   genericPhoto: genericPhotos.includes(p.slug),

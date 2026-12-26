@@ -3,6 +3,8 @@
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { useLang } from "@/lib/i18n"
+import { priceRange } from "@/lib/prices"
+import { usePrices } from "@/lib/prices-context"
 import { products } from "@/lib/products"
 import { cn } from "@/lib/utils"
 
@@ -10,6 +12,7 @@ const featuredSlugs = ["elegance", "memory-therapy-anatomic", "ultra-bag", "bio-
 
 export function FeaturedProducts() {
   const { lang, tr } = useLang()
+  const prices = usePrices()
   const geFont = lang === "ge" ? "font-georgian" : "font-serif"
   const featured = featuredSlugs
     .map((s) => products.find((p) => p.slug === s))
@@ -44,7 +47,7 @@ export function FeaturedProducts() {
                 {lang === "ge" ? p.nameGe : p.nameEn}
               </h3>
               <p className="mt-1 text-lg font-semibold text-purple">
-                {p.contactForPrice ? tr("catalog.contactPrice") : p.priceRange}
+                {p.contactForPrice ? tr("catalog.contactPrice") : priceRange(prices[p.slug])}
               </p>
               <span className="mt-2 inline-flex items-center gap-1.5 text-sm text-text-mid group-hover:text-purple">
                 {tr("featured.open")}

@@ -119,7 +119,7 @@ function SnowCanvas({ behind }: { behind?: boolean }) {
  */
 export function Snow() {
   const pathname = usePathname()
-  return useFestive() && pathname !== "/products" ? <SnowCanvas /> : null
+  return useFestive() && pathname !== "/products" && pathname !== "/admin" ? <SnowCanvas /> : null
 }
 
 export function SnowBehind() {

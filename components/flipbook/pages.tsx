@@ -5,7 +5,8 @@ import { useState } from "react"
 import { Logo } from "@/components/logo"
 import { type Lang } from "@/lib/i18n"
 import { products, type Product, WHATSAPP_URL, whatsappFor, PHONE, PHONE_TEL } from "@/lib/products"
-import { prices } from "@/lib/prices"
+import { shownPrices } from "@/lib/prices"
+import { usePrices } from "@/lib/prices-context"
 import { cn } from "@/lib/utils"
 import { PriceCalculator } from "./price-calculator"
 
@@ -72,7 +73,8 @@ export function ProductLeft({
   lang: Lang
   tr: Tr
 }) {
-  const half = Math.ceil(product.sizes.length / 2)
+  const { byLength, entries } = shownPrices(usePrices()[product.slug])
+  const half = Math.ceil(entries.length / 2)
   const [choice, setChoice] = useState("")
   const name = lang === "ge" ? product.nameGe : product.nameEn
   return (
@@ -98,13 +100,13 @@ export function ProductLeft({
         {lang === "ge" ? product.descGe : product.descEn}
       </p>
 
-      {prices[product.slug] && <PriceCalculator slug={product.slug} onChoice={setChoice} />}
+      {byLength && <PriceCalculator slug={product.slug} onChoice={setChoice} />}
 
       {/* Size / price table, for products without a width x length price sheet */}
-      {product.sizes.length > 0 && (
+      {!byLength && (
         <div className="mt-3 grid shrink-0 grid-cols-2 gap-5">
           {/* two short columns, so every size and price shows at once */}
-          {[product.sizes.slice(0, half), product.sizes.slice(half)].map((rows, i) => (
+          {[entries.slice(0, half), entries.slice(half)].map((rows, i) => (
             <table key={i} className="w-full self-start text-sm">
               <thead>
                 <tr className="text-left text-xs text-text-mid">
@@ -113,10 +115,10 @@ export function ProductLeft({
                 </tr>
               </thead>
               <tbody>
-                {rows.map((row) => (
-                  <tr key={row.size} className="border-t border-soft-grey">
-                    <td className="py-1.5 text-text-dark md:py-0.5">{row.size}</td>
-                    <td className="py-1.5 text-right font-semibold text-purple md:py-0.5">{row.price}</td>
+                {rows.map(([size, price]) => (
+                  <tr key={size} className="border-t border-soft-grey">
+                    <td className="py-1.5 text-text-dark md:py-0.5">{size}</td>
+                    <td className="py-1.5 text-right font-semibold text-purple md:py-0.5">{price}</td>
                   </tr>
                 ))}
               </tbody>
