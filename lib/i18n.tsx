@@ -89,8 +89,8 @@ export const t: Dict = {
     en: "2-year warranty, 10-year expected life (with proper care).",
   },
   "catalog.customSize": {
-    ge: "არასტანდარტულ ზომაზე ითვლება მომდევნო დიდი ზომის ფასი: მაგალითად, 135x200 = 140x200-ის ფასი.",
-    en: "A custom size costs the same as the next size up: for example, 135x200 = the 140x200 price.",
+    ge: "არასტანდარტულ ზომაზე ითვლება მომდევნო დიდი ზომის ფასი.",
+    en: "A custom size costs the same as the next size up.",
   },
 
   "about.title": { ge: "ჩვენ შესახებ", en: "About Us" },
