@@ -5,7 +5,7 @@ import { MapPin, MessageCircle, Phone } from "lucide-react"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { useLang } from "@/lib/i18n"
-import { WHATSAPP_URL, PHONE, PHONE_TEL } from "@/lib/products"
+import { MAP_URL, PHONE, PHONE_TEL, whatsappFor } from "@/lib/products"
 import { cn } from "@/lib/utils"
 
 export default function ContactPage() {
@@ -21,7 +21,7 @@ export default function ContactPage() {
       .filter((k) => data.get(k))
       .map((k) => `${tr(`contact.${k}`)}: ${data.get(k)}`)
       .join("\n")
-    window.open(`${WHATSAPP_URL}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer")
+    window.open(whatsappFor(text), "_blank", "noopener,noreferrer")
     setSent(true)
   }
 
@@ -34,7 +34,7 @@ export default function ContactPage() {
             <h1 className={cn("text-3xl font-bold text-text-dark sm:text-5xl", geSerif)}>{tr("contact.title")}</h1>
             <div className="mt-8 flex flex-col gap-4 sm:max-w-sm">
               <a
-                href={WHATSAPP_URL}
+                href={whatsappFor(tr("wa.hello"))}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0F7A41] px-8 py-4 text-base font-semibold text-white transition-transform duration-200 hover:scale-[1.03]"
@@ -50,10 +50,17 @@ export default function ContactPage() {
                 {PHONE}
               </a>
             </div>
-            <p className={cn("mt-8 flex items-center gap-2 text-text-mid", geSans)}>
+            <a
+              href={MAP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn("mt-6 inline-flex min-h-11 items-center gap-2 text-text-mid hover:text-text-dark", geSans)}
+            >
               <MapPin className="h-5 w-5 shrink-0 text-purple" />
-              {tr("contact.address")}
-            </p>
+              <span>
+                {tr("contact.address")} · <span className="text-purple underline underline-offset-4">{tr("contact.map")}</span>
+              </span>
+            </a>
           </section>
 
           <form

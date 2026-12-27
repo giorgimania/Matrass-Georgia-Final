@@ -34,9 +34,12 @@ export function Flipbook({ initialSpread = 0 }: { initialSpread?: number }) {
 
   const total = spreads.length
 
+  // the address follows the open page, so a shared link opens the same mattress
   useEffect(() => {
-    setBook({ index: initialSpread, sheets: [] })
-  }, [initialSpread])
+    const s = spreads[index]
+    const url = s.type === "product" ? `/products?p=${s.product.slug}` : "/products"
+    if (window.location.pathname + window.location.search !== url) window.history.replaceState(null, "", url)
+  }, [index])
 
   const turnTo = useCallback(
     (to: number) => {
@@ -299,13 +302,14 @@ function PhonePage({ spread, lang, tr }: { spread: Spread; lang: Lang; tr: (k: s
           </span>
         </a>
       )}
-      <LeftPage spread={spread} lang={lang} tr={tr} />
-      {product?.realPhoto && (
-        <div id="real-photo" className="relative scroll-mt-20">
-          <img src={product.realPhoto} alt={`${name}, ${tr("catalog.realPhoto")}`} decoding="sync" className="w-full bg-off-white" />
-          <PhotoLabel className="bottom-3 right-3">{tr("catalog.realPhoto")}</PhotoLabel>
-        </div>
-      )}
+      <LeftPage spread={spread} lang={lang} tr={tr}>
+        {product?.realPhoto && (
+          <div id="real-photo" className="relative order-last -mx-6 mt-5 scroll-mt-20">
+            <img src={product.realPhoto} alt={`${name}, ${tr("catalog.realPhoto")}`} decoding="sync" className="w-full bg-off-white" />
+            <PhotoLabel className="bottom-3 right-3">{tr("catalog.realPhoto")}</PhotoLabel>
+          </div>
+        )}
+      </LeftPage>
       {spread.type === "cover" && <RightPage spread={spread} lang={lang} tr={tr} />}
     </div>
   )

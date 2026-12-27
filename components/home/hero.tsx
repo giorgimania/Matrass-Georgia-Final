@@ -7,14 +7,14 @@ import { Component, type ReactNode } from "react"
 import { ArrowRight, MessageCircle } from "lucide-react"
 import { Greeting } from "@/components/festive"
 import { useLang } from "@/lib/i18n"
-import { WHATSAPP_URL } from "@/lib/products"
+import { whatsappFor } from "@/lib/products"
 import { cn } from "@/lib/utils"
 
 const Mattress3D = dynamic(() => import("./mattress-3d").then((m) => m.Mattress3D), {
   ssr: false,
 })
 
-// The 3 MB model can fail to download on a weak connection; without this the whole page crashes.
+// The 3D model can fail to download on a weak connection; without this the whole page crashes.
 class HideOnError extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
   static getDerivedStateFromError() {
@@ -60,7 +60,7 @@ export function Hero() {
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
             <a
-              href={WHATSAPP_URL}
+              href={whatsappFor(tr("wa.hello"))}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-full border max-sm:w-full border-purple bg-white px-7 py-3.5 text-sm font-semibold text-purple transition-transform duration-200 hover:scale-[1.03]"

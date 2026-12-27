@@ -24,9 +24,12 @@ function CatalogInner() {
       <div className="relative z-[1] mx-auto flex max-w-6xl flex-col px-4 pt-3 md:h-full md:px-10 md:pb-5 md:pt-6">
         {/* Header bar above the book */}
         <div className="mb-3 flex shrink-0 items-center justify-between md:mb-4">
-          <p className={cn("text-sm tracking-wide text-text-mid", lang === "ge" ? "font-georgian" : "font-serif")}>
-            {tr("catalog.title")}
-          </p>
+          <Link
+            href="/compare"
+            className={cn("-my-3 inline-flex items-center py-3 text-sm text-purple underline-offset-4 hover:underline", lang === "ge" && "font-georgian")}
+          >
+            {tr("nav.compare")}
+          </Link>
           <Link
             href="/"
             className={cn("-my-3 inline-flex items-center gap-1.5 py-3 text-sm text-text-dark transition-opacity hover:opacity-70", lang === "ge" && "font-georgian")}
@@ -36,7 +39,7 @@ function CatalogInner() {
           </Link>
         </div>
 
-        <Flipbook key={initial} initialSpread={initial} />
+        <Flipbook initialSpread={initial} />
       </div>
     </main>
   )

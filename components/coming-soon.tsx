@@ -1,11 +1,13 @@
 "use client"
 
+import Link from "next/link"
 import { motion } from "framer-motion"
 import { Logo } from "./logo"
 import { useLang } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
-export function ComingSoon() {
+/** Also the "page not found" screen, with other words. */
+export function ComingSoon({ text = "soon" }: { text?: "soon" | "notFound" }) {
   const { lang, tr } = useLang()
 
   return (
@@ -19,20 +21,27 @@ export function ComingSoon() {
         <Logo className="mb-8 h-14 w-14 text-purple" />
         <h1
           className={cn(
-            "text-5xl font-semibold text-purple sm:text-6xl",
+            "font-semibold text-purple",
+            text === "soon" ? "text-5xl sm:text-6xl" : "text-3xl sm:text-5xl",
             lang === "ge" ? "font-georgian" : "font-serif",
           )}
         >
-          {tr("soon.title")}
+          {tr(`${text}.title`)}
         </h1>
         <p
           className={cn(
-            "mt-5 max-w-sm text-pretty text-base text-text-mid/60",
+            "mt-5 max-w-sm text-pretty text-base text-text-mid",
             lang === "ge" ? "font-georgian" : "font-sans",
           )}
         >
-          {tr("soon.subtitle")}
+          {tr(`${text}.subtitle`)}
         </p>
+        <Link
+          href="/products"
+          className="mt-8 inline-flex items-center justify-center rounded-full bg-purple px-7 py-3.5 text-sm font-semibold text-white transition-transform duration-200 hover:scale-[1.03]"
+        >
+          {tr("hero.catalog")}
+        </Link>
       </motion.div>
     </main>
   )

@@ -63,6 +63,12 @@ export function FeaturedProducts() {
         >
           {tr("hero.catalog")}
         </Link>
+        <Link
+          href="/compare"
+          className="mt-3 inline-flex items-center justify-center rounded-full border border-purple bg-white px-7 py-3.5 text-sm font-semibold text-purple transition-transform duration-200 hover:scale-[1.03] max-sm:w-full sm:ml-4 sm:mt-0"
+        >
+          {tr("nav.compare")}
+        </Link>
       </div>
     </section>
   )

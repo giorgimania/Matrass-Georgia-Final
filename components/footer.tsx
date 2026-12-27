@@ -4,12 +4,13 @@ import Link from "next/link"
 import { SnowCap } from "./festive"
 import { Logo } from "./logo"
 import { useLang } from "@/lib/i18n"
-import { PHONE, PHONE_TEL } from "@/lib/products"
+import { MAP_URL, PHONE, PHONE_TEL } from "@/lib/products"
 import { cn } from "@/lib/utils"
 
 const links = [
   { href: "/", key: "nav.home" },
   { href: "/products", key: "nav.products" },
+  { href: "/compare", key: "nav.compare" },
   { href: "/about", key: "nav.about" },
   { href: "/contact", key: "nav.contact" },
 ]
@@ -49,7 +50,14 @@ export function Footer() {
           <a href={PHONE_TEL} className="inline-block py-3 text-base font-semibold hover:underline">
             {PHONE}
           </a>
-          <p className={cn("text-white/70", geFont)}>{tr("contact.address")}</p>
+          <a
+            href={MAP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn("block py-2 text-white/70 underline-offset-4 hover:text-white hover:underline", geFont)}
+          >
+            {tr("contact.address")}
+          </a>
         </div>
       </div>
       <div className="border-t border-white/10 py-5">

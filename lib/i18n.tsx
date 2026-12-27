@@ -18,6 +18,41 @@ export const t: Dict = {
   "nav.beds": { ge: "საწოლები", en: "Beds" },
   "nav.pillows": { ge: "ბალიშები", en: "Pillows" },
 
+  "nav.compare": { ge: "მატრასების შედარება", en: "Compare mattresses" },
+
+  "notFound.title": { ge: "გვერდი ვერ მოიძებნა", en: "Page not found" },
+  "notFound.subtitle": {
+    ge: "შესაძლოა, ბმული მოძველდა. ყველა მატრასი კატალოგშია.",
+    en: "The link may be out of date. All our mattresses are in the catalog.",
+  },
+
+  // the start of the WhatsApp messages customers send
+  "wa.hello": { ge: "გამარჯობა! მატრასი მაინტერესებს.", en: "Hello! I'm interested in a mattress." },
+  "wa.product": { ge: "გამარჯობა! მაინტერესებს მატრასი:", en: "Hello! I'm interested in this mattress:" },
+
+  "compare.hint": {
+    ge: "დააჭირეთ სახელს, რომ მატრასი კატალოგში ნახოთ.",
+    en: "Press a name to see the mattress in the catalog.",
+  },
+  "compare.name": { ge: "მატრასი", en: "Mattress" },
+  "compare.feel": { ge: "სიმყარე", en: "Firmness" },
+  "compare.springs": { ge: "ზამბარა", en: "Springs" },
+  "compare.thickness": { ge: "სისქე", en: "Thickness" },
+  "compare.price": { ge: "ფასი", en: "Price" },
+  "compare.springsHelp": {
+    ge: "შეფუთული ზამბარა: თითოეული ზამბარა ცალკეა და ცალ-ცალკე მუშაობს. ბონელის ზამბარა: ზამბარები ერთმანეთზეა გადაბმული.",
+    en: "Pocket springs: each spring is separate and works on its own. Bonnell springs: the springs are joined together.",
+  },
+  "compare.unknown": { ge: "სადაც „—“ წერია, დაგვიკავშირდით და გეტყვით.", en: "Where you see “—”, contact us and we will tell you." },
+  "feel.soft": { ge: "რბილი", en: "Soft" },
+  "feel.mediumSoft": { ge: "საშუალოდ რბილი", en: "Medium-soft" },
+  "feel.medium": { ge: "საშუალოდ მყარი", en: "Medium-firm" },
+  "feel.firm": { ge: "მყარი", en: "Firm" },
+  "feel.twoSides": { ge: "რბილი და მყარი მხარე", en: "One soft, one firmer side" },
+  "springs.pocket": { ge: "შეფუთული ზამბარები", en: "Pocket springs" },
+  "springs.bonnell": { ge: "ბონელის ზამბარები", en: "Bonnell springs" },
+  "unit.cm": { ge: "სმ", en: "cm" },
+
   "soon.title": { ge: "მალე", en: "Coming Soon" },
   "soon.subtitle": {
     ge: "კოლექცია მალე დაემატება.",
@@ -40,10 +75,10 @@ export const t: Dict = {
     ge: "ხერხემლის სწორი პოზიცია და ღამის სრული დასვენება.",
     en: "Proper spinal alignment for complete overnight rest.",
   },
-  "why.materials.title": { ge: "პრემიუმ მასალები", en: "Premium Materials" },
+  "why.materials.title": { ge: "იცით, რა არის შიგნით", en: "You know what is inside" },
   "why.materials.body": {
-    ge: "მხოლოდ საუკეთესო ქსოვილები და ღრუბლის ფენები.",
-    en: "Only the finest fabrics and foam layers throughout.",
+    ge: "შეფუთული ან ბონელის ზამბარები, ნაბადი და ღრუბელი. თითოეული მოდელის ფენები კატალოგშია ჩამოთვლილი.",
+    en: "Pocket or Bonnell springs, felt and foam. The catalog lists the layers of each model.",
   },
   "why.made.title": { ge: "საქართველოში დამზადებული", en: "Made in Georgia" },
   "why.made.body": {
@@ -63,17 +98,16 @@ export const t: Dict = {
   "stats.delivery": { ge: "მიწოდება", en: "Delivery" },
   "stats.fast": { ge: "სწრაფი", en: "Fast" },
 
-  "catalog.title": { ge: "ჩვენი კატალოგი", en: "Our Catalog" },
   "catalog.back": { ge: "მთავარზე დაბრუნება", en: "Back to Home" },
   "catalog.collection": { ge: "კოლექცია 2026", en: "Collection 2026" },
   "catalog.tagline": { ge: "შექმნილია იდეალური ძილისთვის", en: "Crafted for perfect sleep" },
   "catalog.photoSoon": { ge: "სანიმუშო სურათი, რეალური ფოტო მალე", en: "Sample picture, real photo coming soon" },
+  "catalog.turn": { ge: "გადაფურცლეთ ან აირჩიეთ მატრასი სიიდან", en: "Turn the page or choose a mattress from the list" },
   "catalog.prev": { ge: "წინა გვერდი", en: "Previous page" },
   "catalog.next": { ge: "შემდეგი გვერდი", en: "Next page" },
   "catalog.choose": { ge: "აირჩიეთ მატრასი", en: "Choose a mattress" },
   "catalog.studio": { ge: "ვიზუალიზაცია", en: "Visualisation" },
   "catalog.realPhoto": { ge: "რეალური ფოტო", en: "Real photo" },
-  "catalog.size": { ge: "ზომა (სმ)", en: "Size (cm)" },
   "catalog.price": { ge: "ფასი (₾)", en: "Price (₾)" },
   "catalog.call": { ge: "დარეკვა", en: "Call" },
   "catalog.contactPrice": { ge: "დაგვიკავშირდით ფასისთვის", en: "Contact for price" },
@@ -95,8 +129,8 @@ export const t: Dict = {
 
   "about.title": { ge: "ჩვენ შესახებ", en: "About Us" },
   "about.body": {
-    ge: "მატრას ჯორჯია — პრემიუმ მატრასების მწარმოებელი, დაფუძნებული თბილისში. ჩვენ ვამზადებთ თითოეულ მატრასს საუკეთესო მასალებისგან.",
-    en: "Matrass Georgia is a premium mattress manufacturer based in Tbilisi. We craft every mattress from the finest materials, combining traditional craftsmanship with modern orthopedic science.",
+    ge: "მატრას ჯორჯია — პრემიუმ მატრასების მწარმოებელი, დაფუძნებული თბილისში. თითოეული მოდელის ფენები და ფასები კატალოგში შეგიძლიათ ნახოთ.",
+    en: "Matrass Georgia is a premium mattress manufacturer based in Tbilisi. You can see the layers and prices of each model in the catalog.",
   },
   "about.quality.title": { ge: "ხარისხი", en: "Quality" },
   "about.quality.body": {
@@ -120,7 +154,8 @@ export const t: Dict = {
   "contact.name": { ge: "სახელი", en: "Name" },
   "contact.phone": { ge: "ტელეფონი", en: "Phone" },
   "contact.message": { ge: "შეტყობინება", en: "Message" },
-  "contact.send": { ge: "გაგზავნა", en: "Send" },
+  "contact.map": { ge: "რუკაზე ნახვა", en: "Open the map" },
+  "contact.send": { ge: "გაგზავნა WhatsApp-ით", en: "Send on WhatsApp" },
   "contact.sent": {
     ge: "შეტყობინება მზადაა — დააჭირეთ გაგზავნას WhatsApp-ში. თუ არ გაიხსნა, დაგვირეკეთ.",
     en: "Your message is ready — press send in WhatsApp. If it didn't open, please call us.",

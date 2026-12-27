@@ -4,7 +4,7 @@ import { Phone } from "lucide-react"
 import { useState } from "react"
 import { Logo } from "@/components/logo"
 import { type Lang } from "@/lib/i18n"
-import { products, type Product, WHATSAPP_URL, whatsappFor, PHONE, PHONE_TEL } from "@/lib/products"
+import { products, type Product, whatsappFor, MAP_URL, PHONE, PHONE_TEL } from "@/lib/products"
 import { shownPrices } from "@/lib/prices"
 import { usePrices } from "@/lib/prices-context"
 import { cn } from "@/lib/utils"
@@ -48,7 +48,7 @@ export function CoverLeft({ tr }: { tr: Tr }) {
 
 export function CoverRight({ lang, tr }: { lang: Lang; tr: Tr }) {
   return (
-    <PageShell side="right" className="justify-center bg-[#fdfcfa] px-10 py-8">
+    <PageShell side="right" className="justify-center bg-off-white px-10 py-8">
       <h2 className={cn("mt-auto text-3xl font-bold leading-tight text-text-dark sm:text-4xl", lang === "ge" ? "font-georgian" : "font-serif")}>
         {tr("catalog.collection")}
       </h2>
@@ -56,7 +56,9 @@ export function CoverRight({ lang, tr }: { lang: Lang; tr: Tr }) {
       <p className={cn("text-pretty text-base leading-relaxed text-text-mid", lang === "ge" && "font-georgian")}>
         {tr("catalog.tagline")}
       </p>
-      <p className="mt-auto pt-10 text-xs tracking-wide text-text-mid/70">matrasgeorgia.ge</p>
+      <img src="/products/elegance-float.webp" alt="" className="mt-4 min-h-0 w-full object-contain max-md:hidden md:max-h-56" />
+      <p className={cn("mt-5 text-sm font-semibold text-purple", lang === "ge" && "font-georgian")}>{tr("catalog.turn")} →</p>
+      <p className="mt-auto pt-6 text-xs tracking-wide text-text-mid/70">matrasgeorgia.ge</p>
     </PageShell>
   )
 }
@@ -67,12 +69,19 @@ export function ProductLeft({
   pageNum,
   lang,
   tr,
+  children,
 }: {
   product: Product
   pageNum: number
   lang: Lang
   tr: Tr
+  children?: React.ReactNode
 }) {
+  const facts = [
+    product.feel && tr(`feel.${product.feel}`),
+    product.springs && tr(`springs.${product.springs}`),
+    product.thickness && `${product.thickness} ${tr("unit.cm")}`,
+  ].filter(Boolean)
   const { byLength, entries } = shownPrices(usePrices()[product.slug])
   const half = Math.ceil(entries.length / 2)
   const [choice, setChoice] = useState("")
@@ -89,9 +98,11 @@ export function ProductLeft({
       </h3>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <p className="font-serif text-base italic text-text-mid">{lang === "ge" ? product.nameEn : product.nameGe}</p>
-        <span className="rounded-full bg-purple-light px-3 py-0.5 text-xs font-medium text-text-dark">
-          {lang === "ge" ? product.categoryGe : product.category}
-        </span>
+        {facts.map((fact) => (
+          <span key={fact} className={cn("rounded-full bg-purple-light px-3 py-0.5 text-xs font-medium text-text-dark", lang === "ge" && "font-georgian")}>
+            {fact}
+          </span>
+        ))}
       </div>
       <div className="my-2 h-0.5 w-12 md:my-3 shrink-0 rounded-full bg-purple" />
 
@@ -110,7 +121,7 @@ export function ProductLeft({
             <table key={i} className="w-full self-start text-sm">
               <thead>
                 <tr className="text-left text-xs text-text-mid">
-                  <th className="pb-1 font-medium">{tr("catalog.size")}</th>
+                  <th className="pb-1 font-medium">{tr("calc.width")}</th>
                   <th className="pb-1 text-right font-medium">{tr("catalog.price")}</th>
                 </tr>
               </thead>
@@ -140,10 +151,12 @@ export function ProductLeft({
         {tr("catalog.warranty")} {tr("catalog.customSize")}
       </p>
 
-      {/* on phones the buttons stay in view just above the bottom bar */}
-      <div className="mt-auto flex shrink-0 items-center gap-3 pt-4 text-sm font-semibold max-md:sticky max-md:bottom-[57px] max-md:z-[5] max-md:bg-[#fdfcfa] max-md:pb-2">
+      {children}
+
+      {/* on phones the buttons come last and stick just above the bottom bar, so they are in view on the whole page */}
+      <div className="mt-auto flex shrink-0 items-center gap-3 pt-4 text-sm font-semibold max-md:sticky max-md:bottom-[57px] max-md:z-[5] max-md:order-last max-md:-mx-6 max-md:bg-[#fdfcfa] max-md:px-6 max-md:pb-2 max-md:pt-2">
         <a
-          href={whatsappFor(choice ? `${name}, ${choice}` : name)}
+          href={whatsappFor(`${tr("wa.product")} ${name}${choice && `, ${choice}`}`)}
           target="_blank"
           rel="noopener noreferrer"
           className="flex h-12 flex-1 items-center justify-center rounded-full bg-[#0F7A41] text-white transition-opacity hover:opacity-90 md:h-10"
@@ -204,9 +217,11 @@ export function BackCover({ tr }: { tr: Tr }) {
       <Logo className="h-28 w-28" />
       <p className="mt-6 font-serif text-2xl font-semibold">Matrass Georgia</p>
       <p className="mt-4 text-sm text-white/80">{PHONE}</p>
-      <p className="text-sm text-white/80">{tr("contact.address")}</p>
+      <a href={MAP_URL} target="_blank" rel="noopener noreferrer" className="py-2 text-sm text-white/80 underline underline-offset-4 hover:text-white">
+        {tr("contact.address")}
+      </a>
       <a
-        href={WHATSAPP_URL}
+        href={whatsappFor(tr("wa.hello"))}
         target="_blank"
         rel="noopener noreferrer"
         className="mt-7 rounded-full border border-white px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-white md:py-2.5 hover:text-purple"
@@ -229,10 +244,11 @@ export const spreads: Spread[] = [
   { type: "back" },
 ]
 
-export function LeftPage({ spread, lang, tr }: { spread: Spread; lang: Lang; tr: Tr }) {
+/** `children` go inside a product page, above the order buttons. */
+export function LeftPage({ spread, lang, tr, children }: { spread: Spread; lang: Lang; tr: Tr; children?: React.ReactNode }) {
   if (spread.type === "cover") return <CoverLeft tr={tr} />
   if (spread.type === "back") return <BackCover tr={tr} />
-  return <ProductLeft key={spread.product.slug} product={spread.product} pageNum={spread.index * 2 + 2} lang={lang} tr={tr} />
+  return <ProductLeft key={spread.product.slug} product={spread.product} pageNum={spread.index * 2 + 2} lang={lang} tr={tr}>{children}</ProductLeft>
 }
 
 export function RightPage({ spread, lang, tr }: { spread: Spread; lang: Lang; tr: Tr }) {

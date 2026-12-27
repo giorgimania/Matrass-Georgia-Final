@@ -35,10 +35,12 @@ const notoSansGeorgian = Noto_Sans_Georgian({
 })
 
 export const metadata: Metadata = {
-  title: "Matrass Georgia — The Art of Perfect Sleep",
-  description:
-    "Premium mattresses crafted in Georgia — designed for the perfect night's sleep. Explore our 2026 collection.",
-  generator: "v0.app",
+  metadataBase: new URL("https://matrasgeorgia.ge"),
+  title: { default: "მატრასები თბილისში | Matrass Georgia", template: "%s | Matrass Georgia" },
+  description: "საქართველოში დამზადებული ორთოპედიული მატრასები. ნახეთ მოდელები, ზომები და ფასები და შეუკვეთეთ WhatsApp-ით ან ტელეფონით.",
+  // one address per page for Google, also when it is opened with www or ?p=
+  alternates: { canonical: "./" },
+  openGraph: { siteName: "Matrass Georgia", locale: "ka_GE", type: "website" },
 }
 
 // The New Year look ends by itself after Georgian Old New Year. Pages are rebuilt hourly so they notice the date.

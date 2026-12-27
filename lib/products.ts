@@ -1,11 +1,12 @@
-export type Category = "Mattresses" | "Bio Mattresses" | "Orthopedic" | "Premium" | "Toppers" | "Pillows"
-
 export interface Product {
   slug: string
   nameGe: string
   nameEn: string
-  category: Category
-  categoryGe: string
+  // Only what the owner told us. Left out where he has not said yet; the site then shows a dash or nothing.
+  springs?: "pocket" | "bonnell"
+  feel?: "soft" | "mediumSoft" | "medium" | "firm" | "twoSides"
+  /** cm */
+  thickness?: string
   image: string
   realPhoto?: string
   genericPhoto?: boolean
@@ -16,159 +17,157 @@ export interface Product {
   onSale?: boolean
 }
 
-const cat = (c: Category): string => {
-  const map: Record<Category, string> = {
-    Mattresses: "მატრასები",
-    "Bio Mattresses": "ბიო მატრასები",
-    Orthopedic: "ორთოპედიული",
-    Premium: "პრემიუმი",
-    Toppers: "დამარბილებელი",
-    Pillows: "ბალიშები",
-  }
-  return map[c]
-}
-
 // Prices are not here: see lib/prices.ts
 const rawProducts: Omit<Product, "image" | "realPhoto" | "genericPhoto">[] = [
   {
     slug: "bio-eco",
     nameGe: "ბიო ეკო",
     nameEn: "Bio Eco",
-    category: "Bio Mattresses",
-    categoryGe: cat("Bio Mattresses"),
+    springs: "pocket",
+    feel: "medium",
+    thickness: "26–27",
     descEn:
-      "Orthopedic pocket spring mattress. Side foam belt: 8cm / 24 DNS — bonded to springs. Batting: 3000g/m² / 2cm — bonded both sides. Both top and bottom surfaces feature an additional 2cm / 28 DNS soft elastic foam (Turkish Soft). Anti-allergenic, anti-bacterial, cotton-blend fabric quilted with foam and synthetic fiber. Medium-firm, the same on both sides. Hotel line — built for weight, standard 120kg per person. Thickness: 26–27cm. Double-sided use.",
+      "Orthopedic pocket spring mattress, medium-firm, the same on both sides, and both sides can be used. Hotel line: built for weight, standard 120 kg per person. Each side has a 2 cm felt layer (3000 g/m²) bonded to the springs, then 2 cm of soft elastic foam (Turkish Soft, density 28). The edges are 8 cm thick, 16 cm high foam (density 24), bonded to the springs. The cotton-blend fabric is anti-allergenic and anti-bacterial, quilted with foam and synthetic fiber. Thickness: 26–27 cm.",
     descGe:
-      "ორთოპედიული მატრასი შეფუთული ზამბარებით (პოკეტ სპრინგ სისტემა). გვერდითა ღრუბელი — 8სმ სისქის, 16სმ სიმაღლის, 24 DNS — მიწებებულია ზამბარებზე. ნაბადი (ქეჩა) — 3000გრ/მ², 2სმ — ორივე მხრიდან გადაწებებული. ზედა და ქვედა ორივე მხარეს დამატებულია 2სმ-იანი ელასტიური ღრუბელი 28 DNS (თურქული სოფტი). ქსოვილი ანტიალერგიული, ანტიბაქტერიული, ბამბის შემცველობის, მოქსოვილია თელასის ღრუბელთან და სინთიფონთან ერთად. საშუალოდ მყარი, ორივე მხარე ერთნაირი. სასტუმროს ხაზი — წონაზე გათვლილი, სტანდარტი 120კგ ერთ ადამიანზე. სისქე 26–27სმ. გამოიყენება ორივე მხარე.",
+      "ორთოპედიული მატრასი შეფუთული ზამბარებით. საშუალოდ მყარი, ორივე მხარე ერთნაირია და ორივე გამოიყენება. სასტუმროს ხაზი: წონაზე გათვლილი, სტანდარტი 120 კგ ერთ ადამიანზე. ორივე მხარეს ზამბარებზე მიწებებულია 2 სმ ნაბადი (ქეჩა, 3000 გრ/მ²), შემდეგ კი 2 სმ ელასტიური ღრუბელია (თურქული სოფტი, სიმკვრივე 28). გვერდებზე 8 სმ სისქის და 16 სმ სიმაღლის ღრუბელია (სიმკვრივე 24), ზამბარებზე მიწებებული. ქსოვილი ანტიალერგიული და ანტიბაქტერიულია, ბამბის შემცველობით, მოქსოვილი თელასის ღრუბელთან და სინტეპონთან ერთად. სისქე 26–27 სმ.",
   },
   {
     slug: "bio-memory-orthopedic",
     nameGe: "ბიო მემორი ორთოპედიული",
     nameEn: "Bio Memory Orthopedic",
-    category: "Orthopedic",
-    categoryGe: cat("Orthopedic"),
+    springs: "pocket",
+    feel: "twoSides",
+    thickness: "28–29",
     descEn:
-      "Anatomic-orthopedic pocket spring mattress. Side foam belt: 8cm / 24 DNS. Batting: 3000g/m² / 2cm — both sides. One side: 5cm / 50 DNS memory foam — soft, body-contouring (anatomic, winter side). Other side: 2cm / 28 DNS elastic foam — firmer (summer side). Anti-allergenic, anti-bacterial, cotton-blend fabric. Thickness: 28–29cm.",
+      "Pocket spring mattress with two different sides. The winter side is soft and anatomic: 5 cm of memory foam (density 50) that follows the shape of the body. The summer side is firmer: 2 cm of elastic foam (density 28). Under both is a 2 cm felt layer (3000 g/m²) bonded to the springs. The edges are 8 cm thick, 16 cm high foam (density 24), bonded to the springs. The cotton-blend fabric is anti-allergenic and anti-bacterial, quilted with foam and synthetic fiber. Thickness: 28–29 cm.",
     descGe:
-      "ანატომიურ-ორთოპედიული მატრასი შეფუთული ზამბარებით (პოკეტ სპრინგ სისტემა). გვერდითა ღრუბელი — 8სმ სისქის, 16სმ სიმაღლის, 24 DNS — მიწებებულია ზამბარებზე. ნაბადი (ქეჩა) — 3000გრ/მ², 2სმ — ორივე მხრიდან გადაწებებული. ერთ მხარეზე 5სმ სისქის, 50 DNS მემორი ღრუბელი — ფაფუკი, ინარჩუნებს სხეულის ფორმას (ანატომიური, ზამთრის მხარე). მეორე მხარეს 2სმ, 28 DNS ელასტიური ღრუბელი — უფრო მკვრივი (ზაფხულის მხარე). ქსოვილი ანტიალერგიული, ანტიბაქტერიული, ბამბის შემცველობის, მოქსოვილია თელასის ღრუბელთან და სინთიფონთან ერთად. სისქე 28–29სმ.",
+      "ანატომიურ-ორთოპედიული მატრასი შეფუთული ზამბარებით და ორი განსხვავებული მხარით. ზამთრის მხარე რბილი და ანატომიურია: 5 სმ მემორი ღრუბელი (სიმკვრივე 50), რომელიც სხეულის ფორმას იღებს. ზაფხულის მხარე უფრო მკვრივია: 2 სმ ელასტიური ღრუბელი (სიმკვრივე 28). ორივეს ქვეშ ზამბარებზე მიწებებულია 2 სმ ნაბადი (ქეჩა, 3000 გრ/მ²). გვერდებზე 8 სმ სისქის და 16 სმ სიმაღლის ღრუბელია (სიმკვრივე 24), ზამბარებზე მიწებებული. ქსოვილი ანტიალერგიული და ანტიბაქტერიულია, ბამბის შემცველობით, მოქსოვილი თელასის ღრუბელთან და სინტეპონთან ერთად. სისქე 28–29 სმ.",
   },
   {
     slug: "eco-tobra",
     nameGe: "ეკო ტობრა",
     nameEn: "Eco Tobra",
-    category: "Orthopedic",
-    categoryGe: cat("Orthopedic"),
+    springs: "pocket",
+    feel: "medium",
+    thickness: "25",
     descEn:
-      "Orthopedic pocket spring mattress. Side foam belt: 8cm / 24 DNS — bonded to springs. Batting: 3000g/m² / 2cm — bonded both sides. One side features an additional 4cm / 60 DNS granular foam layer. Fabric is anti-allergenic, anti-bacterial, cotton-blend, quilted with foam padding and synthetic fiber. Side fabric: velvet (barkhat). Medium-firm: both sides are firm, each to a different degree. Hotel line — built for weight, standard 120kg per person. Thickness: 25cm.",
+      "Orthopedic pocket spring mattress, medium-firm: both sides are firm, each to a different degree. Hotel line: built for weight, standard 120 kg per person. Each side has a 2 cm felt layer (3000 g/m²) bonded to the springs; one side also has 4 cm of firm granular foam (density 60). The edges are 8 cm thick, 16 cm high foam (density 24), bonded to the springs. The cotton-blend fabric is anti-allergenic and anti-bacterial, quilted with foam and synthetic fiber. Velvet sides. Thickness: 25 cm.",
     descGe:
-      "ორთოპედიული მატრასი შეფუთული ზამბარებით (პოკეტ სპრინგ სისტემა). გვერდითა ღრუბელი — 8სმ სისქის, 16სმ სიმაღლის, 24 DNS — მიწებებულია ზამბარებზე. ნაბადი (ქეჩა) — 3000გრ/მ², 2სმ — ორივე მხრიდან გადაწებებული. ერთ მხარეზე დამატებულია 4სმ სისქის, 60 DNS გრანულის მყარი ღრუბელი. ქსოვილი ანტიალერგიული, ანტიბაქტერიული, ბამბის შემცველობის, მოქსოვილია თელასის ღრუბელთან და სინთიფონთან ერთად. გვერდითა ქსოვილი ბარხატი (ხავერდი). საშუალოდ მყარი: ორივე მხარე მყარია, სხვადასხვა სიხისტით. სასტუმროს ხაზი — წონაზე გათვლილი, სტანდარტი 120კგ ერთ ადამიანზე. სისქე 25სმ.",
+      "ორთოპედიული მატრასი შეფუთული ზამბარებით. საშუალოდ მყარი: ორივე მხარე მყარია, სხვადასხვა სიხისტით. სასტუმროს ხაზი: წონაზე გათვლილი, სტანდარტი 120 კგ ერთ ადამიანზე. ორივე მხარეს ზამბარებზე მიწებებულია 2 სმ ნაბადი (ქეჩა, 3000 გრ/მ²), ერთ მხარეს კი დამატებულია 4 სმ გრანულის მყარი ღრუბელი (სიმკვრივე 60). გვერდებზე 8 სმ სისქის და 16 სმ სიმაღლის ღრუბელია (სიმკვრივე 24), ზამბარებზე მიწებებული. ქსოვილი ანტიალერგიული და ანტიბაქტერიულია, ბამბის შემცველობით, მოქსოვილი თელასის ღრუბელთან და სინტეპონთან ერთად. გვერდები ხავერდისაა. სისქე 25 სმ.",
   },
   {
     slug: "elegance",
     nameGe: "ელეგანსი",
     nameEn: "Elegance",
-    category: "Premium",
-    categoryGe: cat("Premium"),
+    springs: "pocket",
+    feel: "firm",
+    thickness: "30",
     descEn:
-      "Premium orthopedic pocket spring mattress. Side foam belt: 8cm / 24 DNS. Batting: 2cm / 3000g/m² both sides. Comfort layer in separate topper: 4cm / 60 DNS granular foam + 2cm / 28 DNS Turkish Soft foam. Side fabric: velvet. Top and bottom fabric: 400g/m², anti-allergenic, anti-bacterial, quilted with synthetic fiber, foam padding and batting. Firm orthopedic. Thickness: 30cm. Premium quality.",
+      "Premium orthopedic pocket spring mattress, firm. On top is a separate comfort layer: 4 cm of granular foam (density 60) and 2 cm of soft foam (Turkish Soft, density 28). Each side of the springs has a 2 cm felt layer (3000 g/m²). The edges are 8 cm foam (density 24). The fabric (400 g/m²) is anti-allergenic and anti-bacterial, quilted with foam and synthetic fiber. Velvet sides. Thickness: 30 cm.",
     descGe:
-      "პრემიუმ ორთოპედიული მატრასი შეფუთული ზამბარებით. გვერდითა ღრუბელი — 8სმ სისქის, 24 DNS. ნაბადი (ქეჩა) — 2სმ სისქის, 3000გრ/მ², ორივე მხარეს. გამოყოფილ ლეიბში: 4სმ 60 DNS გრანულის ღრუბელი + 2სმ 28 DNS სოფტის ღრუბელი. გვერდითა ქსოვილი ბარხატი. ზედა და ქვედა ქსოვილი 400გრ/მ², ანტიალერგიული, ანტიბაქტერიული, მოქსოვილია სინთიფონთან, თელასთან და ღრუბელთან ერთად. მკვრივი ორთოპედიული. სისქე 30სმ. პრემიუმ ხარისხი.",
+      "პრემიუმ ორთოპედიული მატრასი შეფუთული ზამბარებით, მყარი. გამოყოფილ ლეიბში 4 სმ გრანულის ღრუბელი (სიმკვრივე 60) და 2 სმ რბილი ღრუბელია (თურქული სოფტი, სიმკვრივე 28). ზამბარების ორივე მხარეს 2 სმ ნაბადია (ქეჩა, 3000 გრ/მ²). გვერდებზე 8 სმ ღრუბელია (სიმკვრივე 24). ქსოვილი (400 გრ/მ²) ანტიალერგიული და ანტიბაქტერიულია, მოქსოვილი თელასის ღრუბელთან და სინტეპონთან ერთად. გვერდები ხავერდისაა. სისქე 30 სმ.",
   },
   {
     slug: "comfort",
     nameGe: "კომფორტი",
     nameEn: "Comfort",
-    category: "Mattresses",
-    categoryGe: cat("Mattresses"),
+    springs: "bonnell",
+    feel: "mediumSoft",
+    thickness: "20",
     descEn:
-      "Semi-soft orthopedic Bonnell spring mattress. Batting: 1000g/m² — 1 layer each side. Comfort foam: 1cm / 20 DNS on each side. Synthetic fabric. Thickness: 20cm.",
+      "Semi-soft orthopedic Bonnell spring mattress. Each side has one felt layer (1000 g/m²) and 1 cm of foam (density 20). Synthetic fabric. Thickness: 20 cm.",
     descGe:
-      "ნახევრად რბილი ორთოპედიული მატრასი ბონელის გადაბმული ზამბარებით. ნაბადი (ქეჩა) — 1000გრ/მ², 1 ფენა ორივე მხარეს. დარბილება — 1სმ, 20 DNS ღრუბელი ორივე მხარეს. ქსოვილი სინთეტიკა. სისქე 20სმ.",
+      "ნახევრად რბილი ორთოპედიული მატრასი ბონელის გადაბმული ზამბარებით. ორივე მხარეს თითო ფენა ნაბადი (ქეჩა, 1000 გრ/მ²) და 1 სმ ღრუბელია (სიმკვრივე 20). ქსოვილი სინთეტიკურია. სისქე 20 სმ.",
   },
   {
     slug: "memory-therapy-anatomic",
     nameGe: "მემორი თერაპია-ანატომიური",
     nameEn: "Memory Therapy Anatomic",
-    category: "Orthopedic",
-    categoryGe: cat("Orthopedic"),
+    springs: "pocket",
+    feel: "soft",
     descEn:
-      "Soft, plush, anatomic pocket spring mattress. Side foam belt: 8cm / 24 DNS. Batting: 2cm / 3000g/m². Comfort layer in separate topper: 10cm / 50 DNS memory foam — body-contouring, provides anatomic spinal support. Surface fabric: 450g/m², cotton-blend, quilted with batting, foam and synthetic fiber. Soft and anatomic.",
+      "Soft, anatomic pocket spring mattress. On top is a separate comfort layer: 10 cm of memory foam (density 50) that follows the shape of the body and supports the spine. Under it is a 2 cm felt layer (3000 g/m²). The edges are 8 cm foam (density 24). The cotton-blend fabric (450 g/m²) is quilted with foam and synthetic fiber.",
     descGe:
-      "რბილი, ფაფუკი, ანატომიური მატრასი შეფუთული ზამბარებით. გვერდითა ღრუბელი — 8სმ, 24 DNS. ნაბადი (ქეჩა) — 2სმ სისქის, 3000გრ/მ². გამოყოფილ ლეიბში: 10სმ მემორი ფოუმი (ქაფი), 50 DNS — ინარჩუნებს სხეულის ფორმას და ანატომიურად უმხარდაჭერებს ხერხემალს. ქსოვილი 450გრ/მ², ბამბის შემცველობის, მოქსოვილია თელასთან, სინთიფონთან და ღრუბელთან ერთად.",
+      "რბილი, ფაფუკი, ანატომიური მატრასი შეფუთული ზამბარებით. გამოყოფილ ლეიბში 10 სმ მემორი ღრუბელია (სიმკვრივე 50), რომელიც სხეულის ფორმას იღებს და ხერხემალს მხარს უჭერს. მის ქვეშ 2 სმ ნაბადია (ქეჩა, 3000 გრ/მ²). გვერდებზე 8 სმ ღრუბელია (სიმკვრივე 24). ქსოვილი (450 გრ/მ²) ბამბის შემცველობისაა, მოქსოვილი თელასის ღრუბელთან და სინტეპონთან ერთად.",
   },
   {
     slug: "planeta",
     nameGe: "პლანეტა",
     nameEn: "Planeta",
-    category: "Mattresses",
-    categoryGe: cat("Mattresses"),
+    springs: "bonnell",
+    feel: "mediumSoft",
+    thickness: "26",
     descEn:
-      "Orthopedic mattress with Bonnell interconnected spring system. Side foam belt: 5.5cm / 18 DNS. Batting: 2 layers on top, 1 layer on bottom — 1000g/m². Comfort topper layer: 4cm / 60 DNS granular foam + 2cm / 28 DNS Turkish Soft foam. Side fabric: anti-allergenic anti-bacterial velvet. Surface fabric: anti-allergenic, anti-bacterial, cotton-blend, quilted with batting, foam and synthetic fiber. Medium-soft orthopedic. Thickness: 26cm.",
+      "Orthopedic Bonnell spring mattress, medium-soft. On top is a separate comfort layer: 4 cm of granular foam (density 60) and 2 cm of soft foam (Turkish Soft, density 28). There are two felt layers (1000 g/m²) above the springs and one below. The edges are 5.5 cm foam (density 18). The cotton-blend fabric is anti-allergenic and anti-bacterial, quilted with foam and synthetic fiber. Velvet sides. Thickness: 26 cm.",
     descGe:
-      "ორთოპედიული მატრასი ბონელის გადაბმული ზამბარებით. გვერდითა ღრუბელი — 5.5სმ სისქის, 18 DNS. ნაბადი (ქეჩა): ზედა მხარეს 2 ფენა, ქვედა მხარეს 1 ფენა — 1000გრ/მ². გამოყოფილ ლეიბში: 4სმ 60 DNS გრანულის ღრუბელი + 2სმ 28 DNS თურქული სოფტის ღრუბელი. გვერდითა ქსოვილი ანტიალერგიული, ანტიბაქტერიული ბარხატი. ზედა ქსოვილი ანტიალერგიული, ანტიბაქტერიული, ბამბის შემცველობის, მოქსოვილია თელასთან, ღრუბელთან და სინთიფონთან ერთად. საშუალოდ რბილი ორთოპედიული. სისქე 26სმ.",
+      "ორთოპედიული მატრასი ბონელის გადაბმული ზამბარებით, საშუალოდ რბილი. გამოყოფილ ლეიბში 4 სმ გრანულის ღრუბელი (სიმკვრივე 60) და 2 სმ რბილი ღრუბელია (თურქული სოფტი, სიმკვრივე 28). ზამბარების ზემოთ ნაბდის (ქეჩა, 1000 გრ/მ²) 2 ფენაა, ქვემოთ 1 ფენა. გვერდებზე 5.5 სმ ღრუბელია (სიმკვრივე 18). ქსოვილი ანტიალერგიული და ანტიბაქტერიულია, ბამბის შემცველობით, მოქსოვილი თელასის ღრუბელთან და სინტეპონთან ერთად. გვერდები ხავერდისაა. სისქე 26 სმ.",
   },
   {
     slug: "prestige",
     nameGe: "პრესტიჟი",
     nameEn: "Prestige",
-    category: "Mattresses",
-    categoryGe: cat("Mattresses"),
+    springs: "bonnell",
+    feel: "firm",
+    thickness: "22",
     descEn:
-      "Firm orthopedic Bonnell spring mattress. Side foam belt: 5.5cm / 18 DNS. Batting: 1000g/m² — 2 layers on top, 2 layers on bottom (4 layers total, very firm). Comfort foam: 1.5cm / 22 DNS on each side. Synthetic fabric. Thickness: 22cm.",
+      "Firm orthopedic Bonnell spring mattress. Each side has two felt layers (1000 g/m²), four in total, and 1.5 cm of foam (density 22). The edges are 5.5 cm foam (density 18). Synthetic fabric. Thickness: 22 cm.",
     descGe:
-      "მკვრივი ორთოპედიული მატრასი ბონელის გადაბმული ზამბარებით. გვერდითა ღრუბელი — 5.5სმ, 18 DNS. ნაბადი (ქეჩა) — 1000გრ/მ²: ზედა მხარეს 2 ფენა, ქვედა მხარეს 2 ფენა, ჯამში 4 მკვრივი ფენა. დარბილება — 1.5სმ 22 DNS ღრუბელი ერთ მხარეს, 1.5სმ მეორე მხარეს. ქსოვილი სინთეტიკა. სისქე 22სმ.",
+      "მყარი ორთოპედიული მატრასი ბონელის გადაბმული ზამბარებით. ორივე მხარეს ნაბდის (ქეჩა, 1000 გრ/მ²) 2 ფენაა, სულ 4 მკვრივი ფენა, და 1.5 სმ ღრუბელი (სიმკვრივე 22). გვერდებზე 5.5 სმ ღრუბელია (სიმკვრივე 18). ქსოვილი სინთეტიკურია. სისქე 22 სმ.",
   },
   {
     slug: "smarti",
     nameGe: "სმარტი",
     nameEn: "Smarti",
-    category: "Orthopedic",
-    categoryGe: cat("Orthopedic"),
+    springs: "pocket",
+    feel: "medium",
+    thickness: "22",
     descEn:
-      "Orthopedic mattress with pocket spring system. Side foam belt: 8cm thick, 16cm height, 24 DNS density — glued to springs to prevent lateral collapse. Batting (felted wool): 3000g/m², 2cm thick — bonded to springs and side foam on both sides, providing firmness and body support. Top fabric is quilted together with 1.5cm foam padding for comfort and appearance. Anti-allergenic, cotton-blend fabric. Medium-firm, the same on both sides. Hotel line — built for weight, standard 120kg per person. Thickness: 22cm.",
+      "Orthopedic pocket spring mattress, medium-firm, the same on both sides. Hotel line: built for weight, standard 120 kg per person. Each side has a 2 cm felt layer (3000 g/m²) bonded to the springs and the edges: it holds the mattress together and supports the body. The edges are 8 cm thick, 16 cm high foam (density 24), bonded to the springs so the sides keep their shape. The cotton-blend, anti-allergenic fabric is quilted with 1.5 cm of foam. Thickness: 22 cm.",
     descGe:
-      "ორთოპედიული მატრასი შეფუთული ზამბარებით (პოკეტ სპრინგ სისტემა). გვერდითა ღრუბელი — 8სმ სისქის, 16სმ სიმაღლის, 24 DNS სიმკვრივის — მიწებებულია ზამბარებზე და არ აძლევს საშუალებას მატრასს გვერდით გამოვარდეს. ნაბადი (ქეჩა) — 3000გრ/მ², 2სმ სისქის — ორივე მხრიდან გადაწებებულია ზამბარებზე და გვერდით ღრუბელზე, კრავს მატრასს, აძლევს სიმყარეს და უზრუნველყოფს სხეულის მხარდაჭერას. ზედა ქსოვილი მოქსოვილია 1.5სმ-იანი თელასის ღრუბელთან ერთად, რაც მატრასს კომფორტულობასა და ვიზუალურ სახეს აძლევს. ქსოვილი ანტიალერგიული და ბამბის შემცველობის. საშუალოდ მყარი, ორივე მხარე ერთნაირი. სასტუმროს ხაზი — წონაზე გათვლილი, სტანდარტი 120კგ ერთ ადამიანზე. სისქე 22სმ.",
+      "ორთოპედიული მატრასი შეფუთული ზამბარებით. საშუალოდ მყარი, ორივე მხარე ერთნაირია. სასტუმროს ხაზი: წონაზე გათვლილი, სტანდარტი 120 კგ ერთ ადამიანზე. ორივე მხარეს ზამბარებსა და გვერდით ღრუბელზე მიწებებულია 2 სმ ნაბადი (ქეჩა, 3000 გრ/მ²): ის კრავს მატრასს და სხეულს მხარს უჭერს. გვერდებზე 8 სმ სისქის და 16 სმ სიმაღლის ღრუბელია (სიმკვრივე 24), ზამბარებზე მიწებებული, რომ გვერდებმა ფორმა შეინარჩუნოს. ქსოვილი ანტიალერგიულია, ბამბის შემცველობით, მოქსოვილი 1.5 სმ თელასის ღრუბელთან ერთად. სისქე 22 სმ.",
   },
   {
     slug: "softmore",
     nameGe: "სოფთმორის მატრასი",
     nameEn: "Softmore",
-    category: "Mattresses",
-    categoryGe: cat("Mattresses"),
-    descEn: "Our most popular model on sale. Exceptionally soft feel with durable spring core.",
-    descGe: "ჩვენი ყველაზე პოპულარული მოდელი ფასდაკლებით.",
+    descEn:
+      "Our most popular model, on sale.",
+    descGe:
+      "ჩვენი ყველაზე პოპულარული მოდელი ფასდაკლებით.",
     onSale: true,
   },
   {
     slug: "ultra-bag",
     nameGe: "ულტრა ბეგ",
     nameEn: "Ultra Bag",
-    category: "Mattresses",
-    categoryGe: cat("Mattresses"),
+    springs: "pocket",
+    feel: "medium",
     descEn:
-      "Orthopedic pocket spring mattress. Side foam belt: 8cm / 24 DNS. Batting: 2cm / 3000g/m². Comfort topper layer: 4cm / 60 DNS granular foam + 2cm / 28 DNS soft foam. Side fabric: velvet. Surface fabric: 450g/m², anti-allergenic, anti-bacterial, quilted with batting, foam and synthetic fiber. Medium-firm orthopedic. Rolled and vacuum-packed for easy delivery — expands to full size within hours.",
+      "Orthopedic pocket spring mattress, medium-firm. On top is a separate comfort layer: 4 cm of granular foam (density 60) and 2 cm of soft foam (density 28). Under it is a 2 cm felt layer (3000 g/m²). The edges are 8 cm foam (density 24). The fabric (450 g/m²) is anti-allergenic and anti-bacterial, quilted with foam and synthetic fiber. Velvet sides. Rolled and vacuum-packed for easy delivery.",
     descGe:
-      "ორთოპედიული მატრასი შეფუთული ზამბარებით. გვერდითა ღრუბელი — 8სმ სისქის, 24 DNS. ნაბადი (ქეჩა) — 2სმ სისქის, 3000გრ/მ². გამოყოფილ ლეიბში: 4სმ 60 DNS გრანულის ღრუბელი + 2სმ 28 DNS სოფტის დარბილება. გვერდითა ქსოვილი ბარხატი. ქსოვილი 450გრ/მ², ანტიალერგიული, ანტიბაქტერიული, მოქსოვილია თელასთან, სინთიფონთან და ღრუბელთან ერთად. საშუალოდ მკვრივი ორთოპედიული. გახვეული და ვაკუუმირებული — მარტივი მიწოდებისთვის.",
+      "ორთოპედიული მატრასი შეფუთული ზამბარებით, საშუალოდ მყარი. გამოყოფილ ლეიბში 4 სმ გრანულის ღრუბელი (სიმკვრივე 60) და 2 სმ რბილი ღრუბელია (სიმკვრივე 28). მის ქვეშ 2 სმ ნაბადია (ქეჩა, 3000 გრ/მ²). გვერდებზე 8 სმ ღრუბელია (სიმკვრივე 24). ქსოვილი (450 გრ/მ²) ანტიალერგიული და ანტიბაქტერიულია, მოქსოვილი თელასის ღრუბელთან და სინტეპონთან ერთად. გვერდები ხავერდისაა. დახვეული და ვაკუუმირებულია, მარტივი მიწოდებისთვის.",
   },
   {
     slug: "focus",
     nameGe: "ფოკუსი",
     nameEn: "Focus",
-    category: "Mattresses",
-    categoryGe: cat("Mattresses"),
-    descEn: "Medium-firm orthopedic Bonnell spring mattress.",
-    descGe: "საშუალოდ მკვრივი ორთოპედიული მატრასი ბონელის გადაბმული ზამბარებით.",
+    springs: "bonnell",
+    feel: "medium",
+    descEn:
+      "Medium-firm orthopedic Bonnell spring mattress.",
+    descGe:
+      "საშუალოდ მყარი ორთოპედიული მატრასი ბონელის გადაბმული ზამბარებით.",
   },
   {
     slug: "bravo",
     nameGe: "ბრავო",
     nameEn: "Bravo",
-    category: "Mattresses",
-    categoryGe: cat("Mattresses"),
+    springs: "bonnell",
+    thickness: "17",
     descEn:
-      "Entry-level Bonnell spring mattress. Batting: 1000g/m² on each side. Simple fabric with 0.5mm foam lining. Thickness: 17cm. Budget-friendly option.",
+      "Entry-level Bonnell spring mattress. Each side has a felt layer (1000 g/m²). Simple fabric with a thin 0.5 mm foam lining. Thickness: 17 cm.",
     descGe:
-      "საბაზისო მატრასი ბონელის გადაბმული ზამბარებით. ნაბადი (ქეჩა) — 1000გრ/მ², ორივე მხარეს. ქსოვილი უბრალო, 0.5მმ ღრუბელთან ერთად. სისქე 17სმ. საწყისი დონის მატრასი.",
+      "საწყისი დონის მატრასი ბონელის გადაბმული ზამბარებით. ორივე მხარეს ნაბადია (ქეჩა, 1000 გრ/მ²). ქსოვილი უბრალოა, თხელ 0.5 მმ ღრუბელთან ერთად. სისქე 17 სმ.",
   },
 ]
 
@@ -206,15 +205,19 @@ const realPhotoMap: Record<string, string> = {
   focus: "/products/focus.webp",
 }
 
-export const products: Product[] = rawProducts.map((p) => ({
-  ...p,
-  image: imageMap[p.slug] ?? "/products/classic-mattress.webp",
-  realPhoto: realPhotoMap[p.slug],
-  genericPhoto: genericPhotos.includes(p.slug),
-}))
+export const products: Product[] = rawProducts
+  .map((p) => ({
+    ...p,
+    image: imageMap[p.slug] ?? "/products/classic-mattress.webp",
+    realPhoto: realPhotoMap[p.slug],
+    genericPhoto: genericPhotos.includes(p.slug),
+  }))
+  // mattresses with a real photo come first
+  .sort((a, b) => Number(a.genericPhoto) - Number(b.genericPhoto))
 
 export const WHATSAPP_URL = "https://wa.me/995555591306"
-// Opens a chat that already names the mattress, so the shop knows what is being asked about.
-export const whatsappFor = (name: string) => `${WHATSAPP_URL}?text=${encodeURIComponent(name)}`
+// Opens a chat with the message already written.
+export const whatsappFor = (message: string) => `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`
 export const PHONE = "+995 555 59 13 06"
 export const PHONE_TEL = "tel:+995555591306"
+export const MAP_URL = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("ტარიელ ფუტკარაძის 2, თბილისი")
