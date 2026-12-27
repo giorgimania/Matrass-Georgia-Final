@@ -37,9 +37,9 @@ const rawProducts: Omit<Product, "image" | "realPhoto" | "genericPhoto">[] = [
     category: "Bio Mattresses",
     categoryGe: cat("Bio Mattresses"),
     descEn:
-      "Orthopedic pocket spring mattress. Side foam belt: 8cm / 24 DNS — bonded to springs. Batting: 3000g/m² / 2cm — bonded both sides. Both top and bottom surfaces feature an additional 2cm / 28 DNS soft elastic foam (Turkish Soft). Anti-allergenic, anti-bacterial, cotton-blend fabric quilted with foam and synthetic fiber. Hotel line — engineered for weight distribution. Thickness: 26–27cm. Double-sided use.",
+      "Orthopedic pocket spring mattress. Side foam belt: 8cm / 24 DNS — bonded to springs. Batting: 3000g/m² / 2cm — bonded both sides. Both top and bottom surfaces feature an additional 2cm / 28 DNS soft elastic foam (Turkish Soft). Anti-allergenic, anti-bacterial, cotton-blend fabric quilted with foam and synthetic fiber. Medium-firm, the same on both sides. Hotel line — built for weight, standard 120kg per person. Thickness: 26–27cm. Double-sided use.",
     descGe:
-      "ორთოპედიული მატრასი შეფუთული ზამბარებით (პოკეტ სპრინგ სისტემა). გვერდითა ღრუბელი — 8სმ სისქის, 16სმ სიმაღლის, 24 DNS — მიწებებულია ზამბარებზე. ნაბადი (ქეჩა) — 3000გრ/მ², 2სმ — ორივე მხრიდან გადაწებებული. ზედა და ქვედა ორივე მხარეს დამატებულია 2სმ-იანი ელასტიური ღრუბელი 28 DNS (თურქული სოფტი). ქსოვილი ანტიალერგიული, ანტიბაქტერიული, ბამბის შემცველობის, მოქსოვილია თელასის ღრუბელთან და სინთიფონთან ერთად. სასტუმროს ხაზი — წონაზე გათვლილი. სისქე 26–27სმ. გამოიყენება ორივე მხარე.",
+      "ორთოპედიული მატრასი შეფუთული ზამბარებით (პოკეტ სპრინგ სისტემა). გვერდითა ღრუბელი — 8სმ სისქის, 16სმ სიმაღლის, 24 DNS — მიწებებულია ზამბარებზე. ნაბადი (ქეჩა) — 3000გრ/მ², 2სმ — ორივე მხრიდან გადაწებებული. ზედა და ქვედა ორივე მხარეს დამატებულია 2სმ-იანი ელასტიური ღრუბელი 28 DNS (თურქული სოფტი). ქსოვილი ანტიალერგიული, ანტიბაქტერიული, ბამბის შემცველობის, მოქსოვილია თელასის ღრუბელთან და სინთიფონთან ერთად. საშუალოდ მყარი, ორივე მხარე ერთნაირი. სასტუმროს ხაზი — წონაზე გათვლილი, სტანდარტი 120კგ ერთ ადამიანზე. სისქე 26–27სმ. გამოიყენება ორივე მხარე.",
   },
   {
     slug: "bio-memory-orthopedic",
@@ -48,9 +48,9 @@ const rawProducts: Omit<Product, "image" | "realPhoto" | "genericPhoto">[] = [
     category: "Orthopedic",
     categoryGe: cat("Orthopedic"),
     descEn:
-      "Anatomic-orthopedic pocket spring mattress. Side foam belt: 8cm / 24 DNS. Batting: 3000g/m² / 2cm — both sides. One side: 5cm / 50 DNS memory foam — soft, body-contouring (anatomic side). Other side: 2cm / 28 DNS elastic foam — firmer (summer side). Anti-allergenic, anti-bacterial, cotton-blend fabric. Winter/summer sides. Thickness: 28–29cm.",
+      "Anatomic-orthopedic pocket spring mattress. Side foam belt: 8cm / 24 DNS. Batting: 3000g/m² / 2cm — both sides. One side: 5cm / 50 DNS memory foam — soft, body-contouring (anatomic, winter side). Other side: 2cm / 28 DNS elastic foam — firmer (summer side). Anti-allergenic, anti-bacterial, cotton-blend fabric. Thickness: 28–29cm.",
     descGe:
-      "ანატომიურ-ორთოპედიული მატრასი შეფუთული ზამბარებით (პოკეტ სპრინგ სისტემა). გვერდითა ღრუბელი — 8სმ სისქის, 16სმ სიმაღლის, 24 DNS — მიწებებულია ზამბარებზე. ნაბადი (ქეჩა) — 3000გრ/მ², 2სმ — ორივე მხრიდან გადაწებებული. ერთ მხარეზე 5სმ სისქის, 50 DNS მემორი ღრუბელი — ფაფუკი, ინარჩუნებს სხეულის ფორმას (ანატომიური მხარე). მეორე მხარეს 2სმ, 28 DNS ელასტიური ღრუბელი — უფრო მკვრივი. ქსოვილი ანტიალერგიული, ანტიბაქტერიული, ბამბის შემცველობის, მოქსოვილია თელასის ღრუბელთან და სინთიფონთან ერთად. ზამთარ-ზაფხულის მხარეები. სისქე 28–29სმ.",
+      "ანატომიურ-ორთოპედიული მატრასი შეფუთული ზამბარებით (პოკეტ სპრინგ სისტემა). გვერდითა ღრუბელი — 8სმ სისქის, 16სმ სიმაღლის, 24 DNS — მიწებებულია ზამბარებზე. ნაბადი (ქეჩა) — 3000გრ/მ², 2სმ — ორივე მხრიდან გადაწებებული. ერთ მხარეზე 5სმ სისქის, 50 DNS მემორი ღრუბელი — ფაფუკი, ინარჩუნებს სხეულის ფორმას (ანატომიური, ზამთრის მხარე). მეორე მხარეს 2სმ, 28 DNS ელასტიური ღრუბელი — უფრო მკვრივი (ზაფხულის მხარე). ქსოვილი ანტიალერგიული, ანტიბაქტერიული, ბამბის შემცველობის, მოქსოვილია თელასის ღრუბელთან და სინთიფონთან ერთად. სისქე 28–29სმ.",
   },
   {
     slug: "eco-tobra",
@@ -59,9 +59,9 @@ const rawProducts: Omit<Product, "image" | "realPhoto" | "genericPhoto">[] = [
     category: "Orthopedic",
     categoryGe: cat("Orthopedic"),
     descEn:
-      "Orthopedic pocket spring mattress. Side foam belt: 8cm / 24 DNS — bonded to springs. Batting: 3000g/m² / 2cm — bonded both sides. One side features an additional 4cm / 60 DNS granular foam layer. Fabric is anti-allergenic, anti-bacterial, cotton-blend, quilted with foam padding and synthetic fiber. Side fabric: velvet (barkhat). Thickness: 25cm. Both sides firm with different densities.",
+      "Orthopedic pocket spring mattress. Side foam belt: 8cm / 24 DNS — bonded to springs. Batting: 3000g/m² / 2cm — bonded both sides. One side features an additional 4cm / 60 DNS granular foam layer. Fabric is anti-allergenic, anti-bacterial, cotton-blend, quilted with foam padding and synthetic fiber. Side fabric: velvet (barkhat). Medium-firm: both sides are firm, each to a different degree. Hotel line — built for weight, standard 120kg per person. Thickness: 25cm.",
     descGe:
-      "ორთოპედიული მატრასი შეფუთული ზამბარებით (პოკეტ სპრინგ სისტემა). გვერდითა ღრუბელი — 8სმ სისქის, 16სმ სიმაღლის, 24 DNS — მიწებებულია ზამბარებზე. ნაბადი (ქეჩა) — 3000გრ/მ², 2სმ — ორივე მხრიდან გადაწებებული. ერთ მხარეზე დამატებულია 4სმ სისქის, 60 DNS გრანულის მყარი ღრუბელი. ქსოვილი ანტიალერგიული, ანტიბაქტერიული, ბამბის შემცველობის, მოქსოვილია თელასის ღრუბელთან და სინთიფონთან ერთად. გვერდითა ქსოვილი ბარხატი (ხავერდი). სისქე 25სმ. ორივე მხარე მკვრივია სხვადასხვა სიმკვრივეებით.",
+      "ორთოპედიული მატრასი შეფუთული ზამბარებით (პოკეტ სპრინგ სისტემა). გვერდითა ღრუბელი — 8სმ სისქის, 16სმ სიმაღლის, 24 DNS — მიწებებულია ზამბარებზე. ნაბადი (ქეჩა) — 3000გრ/მ², 2სმ — ორივე მხრიდან გადაწებებული. ერთ მხარეზე დამატებულია 4სმ სისქის, 60 DNS გრანულის მყარი ღრუბელი. ქსოვილი ანტიალერგიული, ანტიბაქტერიული, ბამბის შემცველობის, მოქსოვილია თელასის ღრუბელთან და სინთიფონთან ერთად. გვერდითა ქსოვილი ბარხატი (ხავერდი). საშუალოდ მყარი: ორივე მხარე მყარია, სხვადასხვა სიხისტით. სასტუმროს ხაზი — წონაზე გათვლილი, სტანდარტი 120კგ ერთ ადამიანზე. სისქე 25სმ.",
   },
   {
     slug: "elegance",
@@ -125,9 +125,9 @@ const rawProducts: Omit<Product, "image" | "realPhoto" | "genericPhoto">[] = [
     category: "Orthopedic",
     categoryGe: cat("Orthopedic"),
     descEn:
-      "Orthopedic mattress with pocket spring system. Side foam belt: 8cm thick, 16cm height, 24 DNS density — glued to springs to prevent lateral collapse. Batting (felted wool): 3000g/m², 2cm thick — bonded to springs and side foam on both sides, providing firmness and body support. Top fabric is quilted together with 1.5cm foam padding for comfort and appearance. Anti-allergenic, cotton-blend fabric. Thickness: 22cm. Medium-firm.",
+      "Orthopedic mattress with pocket spring system. Side foam belt: 8cm thick, 16cm height, 24 DNS density — glued to springs to prevent lateral collapse. Batting (felted wool): 3000g/m², 2cm thick — bonded to springs and side foam on both sides, providing firmness and body support. Top fabric is quilted together with 1.5cm foam padding for comfort and appearance. Anti-allergenic, cotton-blend fabric. Medium-firm, the same on both sides. Hotel line — built for weight, standard 120kg per person. Thickness: 22cm.",
     descGe:
-      "ორთოპედიული მატრასი შეფუთული ზამბარებით (პოკეტ სპრინგ სისტემა). გვერდითა ღრუბელი — 8სმ სისქის, 16სმ სიმაღლის, 24 DNS სიმკვრივის — მიწებებულია ზამბარებზე და არ აძლევს საშუალებას მატრასს გვერდით გამოვარდეს. ნაბადი (ქეჩა) — 3000გრ/მ², 2სმ სისქის — ორივე მხრიდან გადაწებებულია ზამბარებზე და გვერდით ღრუბელზე, კრავს მატრასს, აძლევს სიმყარეს და უზრუნველყოფს სხეულის მხარდაჭერას. ზედა ქსოვილი მოქსოვილია 1.5სმ-იანი თელასის ღრუბელთან ერთად, რაც მატრასს კომფორტულობასა და ვიზუალურ სახეს აძლევს. ქსოვილი ანტიალერგიული და ბამბის შემცველობის. სისქე 22სმ.",
+      "ორთოპედიული მატრასი შეფუთული ზამბარებით (პოკეტ სპრინგ სისტემა). გვერდითა ღრუბელი — 8სმ სისქის, 16სმ სიმაღლის, 24 DNS სიმკვრივის — მიწებებულია ზამბარებზე და არ აძლევს საშუალებას მატრასს გვერდით გამოვარდეს. ნაბადი (ქეჩა) — 3000გრ/მ², 2სმ სისქის — ორივე მხრიდან გადაწებებულია ზამბარებზე და გვერდით ღრუბელზე, კრავს მატრასს, აძლევს სიმყარეს და უზრუნველყოფს სხეულის მხარდაჭერას. ზედა ქსოვილი მოქსოვილია 1.5სმ-იანი თელასის ღრუბელთან ერთად, რაც მატრასს კომფორტულობასა და ვიზუალურ სახეს აძლევს. ქსოვილი ანტიალერგიული და ბამბის შემცველობის. საშუალოდ მყარი, ორივე მხარე ერთნაირი. სასტუმროს ხაზი — წონაზე გათვლილი, სტანდარტი 120კგ ერთ ადამიანზე. სისქე 22სმ.",
   },
   {
     slug: "softmore",
@@ -156,8 +156,8 @@ const rawProducts: Omit<Product, "image" | "realPhoto" | "genericPhoto">[] = [
     nameEn: "Focus",
     category: "Mattresses",
     categoryGe: cat("Mattresses"),
-    descEn: "Targeted orthopedic support with medium firmness and pressure relief.",
-    descGe: "მიზნობრივი ორთოპედიული მხარდაჭერა საშუალო სიხისტით.",
+    descEn: "Medium-firm orthopedic Bonnell spring mattress.",
+    descGe: "საშუალოდ მკვრივი ორთოპედიული მატრასი ბონელის გადაბმული ზამბარებით.",
   },
   {
     slug: "bravo",
